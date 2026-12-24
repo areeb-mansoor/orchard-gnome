@@ -37,7 +37,7 @@ snap start
 # PART: files = install, update, remove; broken = failures and later choices; use = with the desktop running
 case $PART in
 state)
-# what a new user has after installing, for tools/compare.py
+# what a new user has after installing
 $P/install.sh >$T/log 2>&1 || cat $T/log
 dconf dump / >/out/settings.ini
 say "PASS state written"
@@ -91,6 +91,25 @@ snap broken; same start broken "broken install is undone"
 $P/install.sh >$T/log 2>&1; gsettings set org.gnome.desktop.wm.preferences button-layout "'icon:close'"
 $HOME/.local/bin/orchard uninstall >$T/log 2>&1; [ "$(gsettings get org.gnome.desktop.wm.preferences button-layout)" = "'icon:close'" ] && say "PASS a later choice of the person's is kept" || say "FAIL later choice lost"
 gsettings reset org.gnome.desktop.wm.preferences button-layout
+
+# the person changes and adds files after installing, and picks our bridge in Settings (which also
+# writes it for the lock screen); some of their files are not UTF-8
+C=$HOME/.config; G=$F/aa.default; B=$HOME/.local/bin/orchard; printf '# caf\351\n' >>$HOME/.bashrc; printf '// caf\351\n' >$G/user.js; snap start2
+$P/install.sh >$T/log 2>&1 && say "PASS install with files that are not UTF-8" || { tail -5 $T/log; say "FAIL install with files that are not UTF-8"; }
+$B prompt
+echo '/* my edit */' >>$C/gtk-4.0/gtk.css; echo '/* my edit */' >>$C/gtk-3.0/gtk.css; echo mine >$G/chrome/userContent.css; echo '/* my edit */' >>$G/chrome/userChrome.css; echo mine >$C/gtk-4.0/assets/mine.svg
+u=file://$HOME/.local/share/backgrounds/orchard/bridge
+gsettings set org.gnome.desktop.background picture-uri-dark $u-dark.jpg
+for s in background screensaver; do gsettings set org.gnome.desktop.$s picture-uri $u-light.jpg; gsettings set org.gnome.desktop.$s primary-color '#123456'; done
+theirs() { grep -q 'my edit' "$1" && grep -q 'my edit' "$2" && grep -q 'my edit' $G/chrome/userChrome.css && [ "$(cat $G/chrome/userContent.css)" = mine ] && [ "$(cat $C/gtk-4.0/assets/mine.svg)" = mine ]; }
+$P/install.sh >$T/log 2>&1; grep note $T/log; theirs $C/gtk-4.0/gtk.css $C/gtk-3.0/gtk.css && say "PASS an update leaves the person's files alone" || say "FAIL an update changed the person's files"
+$B uninstall; theirs $C/gtk-4.0/gtk.css.your-changes $C/gtk-3.0/gtk.css.your-changes && say "PASS uninstall keeps the person's files" || say "FAIL uninstall lost the person's files"
+rm -r $C/gtk-4.0/gtk.css.your-changes $C/gtk-4.0/assets $C/gtk-3.0 $G/chrome; snap gone2; same start2 gone2 "a wallpaper picked in Settings goes back, and nothing else is left"
+
+# a home folder reached through a link
+ln -s $HOME $T/link; (HOME=$T/link; $P/install.sh && $T/link/.local/bin/orchard install && $T/link/.local/bin/orchard uninstall) >$T/log 2>&1 && say "PASS home folder behind a link" || { tail -5 $T/log; say "FAIL home folder behind a link"; }
+snap gone3; same start2 gone3 "home folder behind a link: everything back"
+
 
 ;;
 use)

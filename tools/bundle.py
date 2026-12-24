@@ -198,7 +198,7 @@ def wallpaper(source, target, width=3840):
 
 
 def menu_logo(icons):
-    """The menu bar's logo as large as on the original PC: its drawing without the wide margins."""
+    """The menu bar's logo as large as on a Mac's menu bar: its drawing without the wide margins."""
     for theme in ('MacTahoeLiquidKde-Icons', 'MacTahoeLiquidKde-Icons-dark'):
         text = (icons / theme / 'places/scalable/start-here-symbolic.svg').read_text()
         if 'width="16" height="16"' not in text:
@@ -210,7 +210,7 @@ def menu_logo(icons):
 
 
 # the same text the shell extension writes, so it has nothing to change
-# the original PC's logo is 0.75 of its box high, in the middle; this drawing is 14.0 of 16
+# the logo should be 0.75 of its box high, in the middle; this drawing is 14.0 of 16
 LOGO_BOX = '-1.33 -1.33 18.68 18.68'
 GTK4 = '''/* golden-gate: follows light / dark */
 @media (prefers-color-scheme: light) {

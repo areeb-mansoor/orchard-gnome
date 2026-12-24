@@ -26,7 +26,7 @@ added when the installable package is built.
 
 ### macos-tahoe-liquid-kde (glass shader and launcher glyph)
 
-- **Where:** `glass.js` and `apps-glyph-white.svg` in `extensions/desktop/`.
+- **Where:** `glass.js` in `extensions/desktop/`, `theme/gtk/finish.py` and `theme/glass/presets.py`.
 - **Source:** <https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde>
   at commit `48aef6207aa9` (version 0.67.0), reached through
   <https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde>.
@@ -39,19 +39,21 @@ added when the installable package is built.
     contour lines, bevel and side shade, streak, adaptive edge, tint, feather,
     and the Blur my Shell integration. Because the original shader files state
     no "or later" option, this file is marked GPL-3.0-only.
-  - `apps-glyph-white.svg`: the launcher plasmoid's `AppsIcon.svg` with three
-    fills changed from black to white.
+  - `theme/gtk/finish.py`: follows that project's `window_controls.py`, `window_shadows.py` and
+    `theme_accent.py`. `theme/glass/presets.py`: starts from the values in its `presets.json`. Both GPL-3.0-only.
 - The menu-bar item lists in `menubar.js` and `appmenu.js` follow that project's
   lists. They are labels, not copied code.
 
 ### GNOME Shell (re-implemented method bodies)
 
-- **Where:** `motion.js` in `extensions/desktop/`.
+- **Where:** `motion.js` in `extensions/desktop/`, and `MacUnlockLayout` in
+  `extensions/lock-screen/extension.js`.
 - **Source:** <https://gitlab.gnome.org/GNOME/gnome-shell>, `js/ui/messageTray.js`,
-  `js/ui/osdWindow.js`, `js/ui/boxpointer.js` (GNOME Shell 50).
+  `js/ui/osdWindow.js`, `js/ui/boxpointer.js`, `js/ui/unlockDialog.js` (GNOME Shell 50).
 - **Licence:** GPL-2.0-or-later, used here under GPL version 3.
 - **Changes:** the notification banner, volume/brightness pill and menu open
-  and close methods are replaced with versions that animate differently.
+  and close methods are replaced with versions that animate differently; the lock
+  screen's layout puts the clock at the top and the password field at the bottom.
 
 ### DeskWidgets (desktop widget designs)
 
@@ -131,6 +133,7 @@ The wallpapers "Orchard Welcome" and "Orchard Folds" are drawn by the programs i
 | [ddcutil](https://www.ddcutil.com) | brightness of a separate monitor |
 | [HeadsetControl](https://github.com/Sapd/HeadsetControl) | the headset button |
 | [MET Norway](https://api.met.no) | the weather widget's forecast, under CC BY 4.0; the widget names them |
+| [METAR reports](https://aviationweather.gov) from airports, through GNOME's own weather library | the weather right now, where there is an airport nearby |
 
 ## Not included and not licensed by this project
 

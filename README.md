@@ -23,8 +23,8 @@ Glass, Control Center, app launcher, widgets, menu bar, Dock, and lock and login
 - **Glass that was measured.** Control Center, the Dock and the app launcher were compared with
   screenshots of a real Mac. A slider makes the glass clearer or more frosted.
 - **Light and dark**, everywhere, and it follows GNOME's own setting.
-- **Nothing made by Apple is inside.** Every icon, picture and font comes from open projects, and they are
-  [all credited](THIRD_PARTY_NOTICES.md).
+- **Nothing made by Apple is inside.** Every icon, picture and font comes from an open project or was drawn for Orchard, with
+  [everyone credited](THIRD_PARTY_NOTICES.md).
 
 ![Opening Control Center, switching to dark, minimising a window into the Dock, the app launcher and Spotlight](docs/pictures/orchard.webp)
 
@@ -78,7 +78,7 @@ that you run yourself.
 
 ### First things to try
 
-- **Super+Space** opens Spotlight.
+- **Super+Space** opens Spotlight. (**Ctrl+Super+Space** if you use more than one keyboard language.)
 - **Click the icons at the top right** for Control Center. Drag *Glass* to change how frosted everything is.
 - **Right-click a widget** to change it. The weather widget asks for a city there.
 - **Hold the mouse button on an empty part of the desktop** to add and move widgets.
@@ -93,13 +93,14 @@ If your terminal does not know `orchard`, type `~/.local/bin/orchard` instead.
 | `orchard login` | the look on the **login screen** too. Asks for your password, because that screen belongs to the whole computer. If it ever fails to start, the normal one comes back by itself. `orchard login off` removes it |
 | `orchard equalizer` | a ten-band **equalizer** behind the Sound slider |
 | `orchard firefox` | the look in Firefox, if you had not opened Firefox before installing |
-| `orchard prompt` | a short Mac-like prompt in the terminal |
+| `orchard prompt` | a short Mac-like prompt in the terminal (for bash) |
 | `orchard apple` | what we may not include (Apple's wallpapers and font), and how to add it yourself |
 | `orchard status` | what is installed and whether it runs |
 
 ## Update and remove
 
-**Update:** download the new version and install it the same way. Your own changes stay.
+**Update:** download the new version and install it the same way. Your own settings stay, and so do files
+you changed yourself.
 
 **Remove:**
 

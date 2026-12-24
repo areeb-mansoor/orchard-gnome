@@ -23,5 +23,5 @@ body:
   - type: textarea
     attributes:
       label: Messages from GNOME (optional)
-      description: "The output of: journalctl --user -b -g 'orchard|JS ERROR' --no-pager | tail -50. Look through it first and take out anything private."
+      description: "The output of: journalctl --user -b -g 'orchard|golden-gate|mac-lockscreen|JS ERROR' --no-pager | tail -50. Look through it first and take out anything private."
       render: text

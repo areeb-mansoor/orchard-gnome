@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // macOS 27 Apps launcher, bound to Super+A and to the Dock's launcher icon.
-// Reference: Apple's own screenshot of macOS 27 (backup/reference/
-// apple-apps-launcher-default.png, 1470pt-wide screen; 1pt = 1px here):
+// Measured on macOS 27 (a 1470pt-wide screen; 1pt = 1px here):
 //   ONE panel 843 x 577, radius 26, top edge at 19.9% of the screen height
 //   search row 56 high inside it: glyph, "Applications" 26px light, "..." right
 //   hairline, category tabs 26 high in a 48 row, hairline

@@ -143,20 +143,8 @@ export default class GoldenGate extends Extension {
                         new GLib.Variant('(dddd)', dark ? [72 / 255, 72 / 255, 78 / 255, 0.0] : [1.0, 1.0, 1.0, 0.0]));
                 }
             }
-            // GTK 4 apps (Files, Settings...) read ~/.config/gtk-4.0/gtk.css once
-            // and often keep running in the background, so the file selects the
-            // light or dark sheet itself with media queries (GTK >= 4.20) and
-            // open apps follow Dark Style live.
-            const dir = `${GLib.get_user_config_dir()}/gtk-4.0`;
-            if (['gtk-Light.css', 'gtk-Dark.css', 'golden-gate-gnome.css'].every(f =>
-                GLib.file_test(`${dir}/${f}`, GLib.FileTest.EXISTS))) {
-                const want = '/* golden-gate: follows light / dark */\n' +
-                    '@media (prefers-color-scheme: light) {\n  @import url("gtk-Light.css");\n  @import url("golden-gate-gnome.css");\n}\n' +
-                    '@media (prefers-color-scheme: dark) {\n  @import url("gtk-Dark.css");\n  @import url("golden-gate-gnome.css");\n}\n';
-                const [ok, bytes] = GLib.file_get_contents(`${dir}/gtk.css`);
-                if (!ok || new TextDecoder().decode(bytes) !== want)
-                    GLib.file_set_contents(`${dir}/gtk.css`, want);
-            }
+            // GTK 4 apps follow by themselves: the installed ~/.config/gtk-4.0/gtk.css picks
+            // the light or dark sheet with media queries (GTK >= 4.20), also in open apps.
         } catch (e) {
             logError(e, 'golden-gate: could not sync app appearance');
         }

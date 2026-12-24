@@ -1,6 +1,6 @@
 /* SPDX-FileCopyrightText: 2026 Orchard contributors */
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Our own classes only. MacTahoe's rules are rewritten by build-css.py, not overridden here. */
+/* Our own classes only. MacTahoe's rules are rewritten by build.py, not overridden here. */
 
 /* Tray icons: Ubuntu's appindicator class names differ from the ones MacTahoe targets */
 #panel .panel-button .appindicator-box { margin-left: 0; margin-right: 0; }
@@ -288,7 +288,7 @@
 /* ---------- The tint is part of the glass ----------
    Every glass surface used to carry its tint as a CSS fill. The tint now
    follows the frost slider, so it is drawn by the glass itself (gg_glass
-   tint_*, golden-gate/frost.js). Blur my Shell marks a surface that has glass
+   tint_*, frost.js). Blur my Shell marks a surface that has glass
    with .bms-popup-blurred: there the CSS fill is dropped. Without glass (Blur
    my Shell missing or off) the fills above still apply, so nothing is ever
    left without a background. Keep this block last. */

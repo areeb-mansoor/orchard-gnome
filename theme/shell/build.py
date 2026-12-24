@@ -90,8 +90,8 @@ def build_mode(T, mode, out):
     if T.get('bar_icon_px'):
         layer += f"\n#panel .panel-button .system-status-icon {{ icon-size: {T['bar_icon_px']}px !important; }}\n"
     css += '\n\n/* ===== Golden Gate layer ===== */\n' + layer.replace('@accent', accent).replace('@fill', fill)
-    # The lock / login background is not shipped (the pinned theme's image and the
-    # one used on the original machine are not ours to distribute). The rule still
+    # The lock / login background is not shipped (the pinned theme's image
+    # is not ours to distribute). The rule still
     # names assets/background.jpg; the lock screen draws the wallpaper itself.
     css = css.replace('url("assets/background.png")', 'url("assets/background.jpg")')
     dest = out / 'theme' / mode

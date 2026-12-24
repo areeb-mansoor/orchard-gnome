@@ -14,10 +14,10 @@
 //                     blurs its own shadow. On a Mac it is one blurred box:
 //                     18.5pt down, sigma 19.7pt, 69 % black in dark mode and
 //                     38.5 % in light (within 0.02 of the Mac on all four
-//                     sides; ~/.cache/macos-look-test/macref/shadowfit.py).
+//                     sides).
 //   ControlCenterDim  a Mac dims everything behind the open Control Center by
 //                     10 %, fading out around the panel (its bounds grown by
-//                     51pt, sigma 37pt; macref/scrimfit.py), and softens it
+//                     51pt, sigma 37pt), and softens it
 //                     with a light blur (sigma 2.8pt, gone 20pt outside the
 //                     panel). Both sit under the tiles' glass, which therefore
 //                     sees a dimmed, softened desktop; the style-1 numbers in
@@ -176,8 +176,7 @@ export class PanelShadow extends SoftBox {
     }
 }
 
-// Behind the Control Center on a Mac (macref/scrimfit.py, and fits in the gaps
-// between its tiles): the desktop is dimmed by 10 %, fading out around the
+// Behind the Control Center on a Mac (measured in the gaps between its tiles): the desktop is dimmed by 10 %, fading out around the
 // panel, and softened by a blur of sigma 2.8pt that is gone 20pt outside it.
 const DIM = {alpha: 0.098, grow: 51, sigma: 37, fade: 200};
 const BACK = {pipeline: 'pipeline_gg_cc_back', grow: 24};     // its feather (24px) is in the pipeline

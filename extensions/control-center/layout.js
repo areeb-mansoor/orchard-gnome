@@ -14,7 +14,7 @@
 //
 // Round buttons marked `_macStrip` all go into one strip, at the place of the
 // first of them: up to four are ordinary 72 px circles, more shrink so that
-// they still fit one row when fitStrip is true. The user chose fitStrip = false:
+// they still fit one row when fitStrip is true. It is false:
 // full-size circles, four to a row, the rest wrapping onto the next row.
 //
 // Tile detail cards keep GNOME's behaviour: the card opens under the row of
@@ -54,7 +54,7 @@ class MacControlCenterLayout extends Clutter.LayoutManager {
     _init(overlay) {
         super._init();
         this._overlay = overlay;
-        this.fitStrip = false;   // user chose full-size circles, four to a row (2026-11-14)
+        this.fitStrip = false;   // full-size circles, four to a row
     }
 
     vfunc_get_child_meta_type() {

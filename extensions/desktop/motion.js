@@ -739,7 +739,7 @@ function dockLauncherIcon(dock) {
 // along the Dock's bottom edge (the line, not the edge itself: measured to
 // the edge, the dot ended up touching the line). Scaled to this Dock (44px
 // artwork, 13px between artwork and line): a 3.5px dot, about 7px below the
-// artwork and 2.5px above the line. On this 1x screen that 2.5px gap next to
+// artwork and 2.5px above the line. On a 100 % screen that 2.5px gap next to
 // the bright line read as "touching" from a normal distance, so the dot sits
 // 1px higher than the Mac's proportions: 6px below the artwork, 3.5px above
 // the line.

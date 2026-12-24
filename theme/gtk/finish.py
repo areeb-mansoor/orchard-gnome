@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-FileCopyrightText: 2026 Lester Cordero Murillo and contributors
+# SPDX-License-Identifier: GPL-3.0-only
 """Finishes the MacTahoeLiquidKde window theme for GNOME: glassy window buttons, the
 window shadow, and Apple's system blue for selections.
 

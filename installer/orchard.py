@@ -19,11 +19,12 @@ the window theme (~/.themes, ~/.config/gtk-3.0 and gtk-4.0), Firefox's profile f
 ~/.bashrc only with "orchard prompt", the sound system only with "orchard equalizer", system folders
 only with "orchard login" (login.py lists them).
 Before the first change it writes down every setting and moves every folder it replaces to a safe place, so uninstall can put them back. If a step fails, it
-undoes the steps before it.
+undoes the steps before it. A file of ours that you change afterwards is yours: updating leaves it alone, uninstalling keeps it.
 """
 import argparse
 import configparser
 import getpass
+import hashlib
 import json
 import os
 import re
@@ -65,9 +66,15 @@ HOME = Path.home()
 FIREFOX = [HOME / 'snap/firefox/common/.mozilla/firefox', HOME / 'snap/firefox/common/.config/mozilla/firefox',
            HOME / '.mozilla/firefox', CONFIG.parent / 'mozilla/firefox',
            HOME / '.var/app/org.mozilla.firefox/.mozilla/firefox', HOME / '.var/app/org.mozilla.firefox/config/mozilla/firefox']
+FIREFOX_LOOK = ('userChrome.css', 'userContent.css')     # the two files Firefox reads by itself
 FIREFOX_PREFS = {'toolkit.legacyUserProfileCustomizations.stylesheets': 'true', 'browser.tabs.drawInTitlebar': 'true',
                  'browser.uidensity': '0', 'widget.gtk.rounded-bottom-corners.enabled': 'true',
                  'svg.context-properties.content.enabled': 'true'}
+
+
+# everything Settings > Appearance writes when somebody picks a picture there
+BACKGROUNDS = [(f'org.gnome.desktop.{s}', k) for s in ('background', 'screensaver')
+               for k in ('picture-uri', 'picture-uri-dark', 'picture-options', 'primary-color', 'secondary-color', 'color-shading-type')]
 
 
 class Problem(Exception):
@@ -170,7 +177,7 @@ def install(args):
         return
 
     record = {'version': package['version'], 'gnome': version, 'complete': False, 'folders': [], 'files': [], 'settings': [], 'trees': {},
-              'lists_before': [enabled, disabled], 'enabled': [], 'taken_off': [], 'switched_off': [], 'config_was_there': CONFIG.exists(), 'cache_was_there': CACHE.exists(),
+              'lists_before': [enabled, disabled], 'enabled': [], 'taken_off': [], 'switched_off': [], 'login': False, 'config_was_there': CONFIG.exists(), 'cache_was_there': CACHE.exists(),
               'made_dirs': [str(d) for d in made_dirs(package)]}
     save(record)
     try:
@@ -195,6 +202,7 @@ def install(args):
         spotlight_shortcut(record)
         terminal(record)
         small_things(record)
+        record['backgrounds'] = settings([{'op': 'get', 'schema': s, 'key': k} for s, k in BACKGROUNDS])
         set_wallpaper(record, WALLPAPERS / 'welcome-light.jpg', WALLPAPERS / 'welcome-dark.jpg')
         firefox(record)
         old_widget_app(record)
@@ -251,10 +259,65 @@ def put_file(item, record):
         if entry['replaced']:
             KEPT.mkdir(parents=True, exist_ok=True)
             shutil.move(target, KEPT / entry['kept'])
-    drop(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     source = HERE / item['from']
+    if item['base'] != 'config' or 'written' not in entry:
+        drop(target)
+    if item['base'] == 'config':        # a place where people have files of their own
+        put_tree(source, target, entry, record)
+        return
     shutil.copytree(source, target, symlinks=True) if source.is_dir() else shutil.copyfile(source, target)
+
+
+def prints(path):
+    """What is in a file or folder: the name of every file and a fingerprint of its contents."""
+    if path.is_file():
+        return {'': hashlib.sha256(path.read_bytes()).hexdigest()}
+    return {f.relative_to(path).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(path.rglob('*')) if f.is_file()}
+
+
+def put_tree(source, target, entry, record):
+    """Our files, next to whatever else is there. What the person changed in them stays as it is."""
+    old, new, now = entry.get('written') or {}, prints(source), prints(target)
+    theirs = {f for f in now if now[f] != old.get(f) and now[f] != new.get(f)}
+    entry['written'] = {**{f: h for f, h in new.items() if f not in theirs}, **{f: old[f] for f in theirs if f in old}}
+    save(record)
+    for f in new.keys() - theirs:
+        (target / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / f, target / f)
+    for f in (old.keys() & now.keys()) - new.keys() - theirs:
+        (target / f).unlink()
+    for f in sorted(theirs & new.keys()):
+        print(f'  note: you changed {target / f}; it is left as it is')
+
+
+def take_away(target, entry, in_place=()):
+    """Our files go; what the person added stays, and what they changed is kept under another name."""
+    if 'written' not in entry:      # from before 1.0.0
+        drop(target)
+        return []
+    notes, now = [], prints(target)
+    for f, was in entry['written'].items():
+        path = target / f
+        if now.get(f) == was:
+            path.unlink()
+        elif f in now and f not in in_place:
+            notes.append(f'you had changed {path}; your version is now {aside(path).name}')
+    if target.is_dir() and not target.is_symlink():
+        for d in sorted((d for d in target.rglob('*') if d.is_dir() and not d.is_symlink()), reverse=True):
+            if not any(d.iterdir()):
+                d.rmdir()
+        if not any(target.iterdir()):
+            target.rmdir()
+    return notes
+
+
+def aside(path):
+    name, n = f'{path.name}.your-changes', 1
+    while (path.with_name(name)).exists():
+        n += 1
+        name = f'{path.name}.your-changes-{n}'
+    return path.rename(path.with_name(name))
 
 
 def drop(path):
@@ -389,7 +452,10 @@ def flatpak_apps(record):
     """Flatpak apps cannot see the window theme's files unless they are allowed to read them."""
     if 'flatpak' in record or not shutil.which('flatpak'):
         return
-    before = FLATPAK.read_text() if FLATPAK.exists() else None
+    try:
+        before = FLATPAK.read_text() if FLATPAK.exists() else None
+    except UnicodeDecodeError:
+        return
     keys = configparser.ConfigParser(interpolation=None, strict=False)
     keys.optionxform = str
     try:
@@ -454,10 +520,10 @@ def small_things(record):
 
 def add_block(path, lines, comment='#'):
     marks = [m.replace('#', comment, 1) for m in MARK]
-    old = path.read_text() if path.exists() else ''
+    old = path.read_text(errors='surrogateescape') if path.exists() else ''
     if marks[0] in old:
         return False
-    path.write_text(old + ('' if not old or old.endswith('\n') else '\n') + '\n'.join([marks[0], *lines, marks[1]]) + '\n')
+    path.write_text(old + ('' if not old or old.endswith('\n') else '\n') + '\n'.join([marks[0], *lines, marks[1]]) + '\n', errors='surrogateescape')
     return True
 
 
@@ -465,15 +531,23 @@ def drop_block(path, existed, comment='#'):
     if not path.exists():
         return
     marks = [re.escape(m.replace('#', comment, 1)) for m in MARK]
-    text = re.sub(marks[0] + '.*?' + marks[1] + '\n?', '', path.read_text(), flags=re.S)
-    path.unlink() if not existed and not text.strip() else path.write_text(text)
+    text = re.sub(marks[0] + '.*?' + marks[1] + '\n?', '', path.read_text(errors='surrogateescape'), flags=re.S)
+    path.unlink() if not existed and not text.strip() else path.write_text(text, errors='surrogateescape')
+
+
+def remove_prompt(record):
+    if 'bashrc' in record:
+        drop_block(HOME / '.bashrc', record['bashrc'])
 
 
 def firefox_profiles():
     for root in FIREFOX:
         if (root / 'profiles.ini').is_file():
             ini = configparser.ConfigParser(interpolation=None, strict=False)
-            ini.read(root / 'profiles.ini')
+            try:
+                ini.read(root / 'profiles.ini')
+            except (configparser.Error, UnicodeDecodeError):
+                continue
             for name in ini.sections():
                 if name.startswith('Profile') and ini.get(name, 'Path', fallback=''):
                     folder = Path(ini[name]['Path']) if ini[name].get('IsRelative') == '0' else root / ini[name]['Path']
@@ -497,18 +571,33 @@ def firefox(record):
             entry = {'profile': str(folder), 'user_js': user.exists(), 'had': [k for k in FIREFOX_PREFS if f'"{k}"' in text]}
             done.append(entry)
             save(record)
-        drop(chrome)
-        shutil.copytree(HERE / 'firefox', chrome)
+        if 'written' not in entry:
+            drop(chrome)
+        put_tree(HERE / 'firefox', chrome, entry, record)
         add_block(user, [f'user_pref("{k}", {v});' for k, v in FIREFOX_PREFS.items()], '//')
     return found
 
 
+def firefox_runs():
+    for program in Path('/proc').glob('[0-9]*'):
+        try:
+            if program.stat().st_uid == os.getuid() and (program / 'comm').read_text().startswith('firefox'):
+                return True
+        except OSError:
+            pass
+    return False
+
+
 def remove_firefox(record):
+    notes = []
     for entry in record.get('firefox', []):
         folder = Path(entry['profile'])
         if not folder.is_dir():
             continue
-        drop(folder / 'chrome')
+        notes += take_away(folder / 'chrome', entry, in_place=FIREFOX_LOOK)
+        if any((folder / 'chrome' / f).exists() for f in FIREFOX_LOOK):
+            notes.append(f'your own Firefox look is still in {folder / "chrome"}. If Firefox no longer shows it, set '
+                         'toolkit.legacyUserProfileCustomizations.stylesheets to true in about:config')
         drop_block(folder / 'user.js', entry['user_js'], '//')
         prefs = folder / 'prefs.js'     # Firefox copies user.js into this file
         if prefs.exists():
@@ -517,6 +606,7 @@ def remove_firefox(record):
             kept = [l for l in lines if l.strip() not in ours]
             if kept != lines:
                 prefs.write_text(''.join(kept), errors='surrogateescape')
+    return notes
 
 
 def old_widget_app(record):
@@ -574,9 +664,10 @@ def update(package, chosen, version, args):
     print(f'Orchard {record["version"]} is installed; updating to {package["version"]}. Your settings stay.')
     if args.dry_run:
         return
-    if HERE != APP:
+    if HERE != APP.resolve():
         # 0.1.0-test1 had no look files, and set fewer settings
         record.setdefault('files', [])
+        record.setdefault('login', LOGIN.exists())      # not written down before 1.0.0
         record['made_dirs'] = [str(d) for d in made_dirs(package)] + record['made_dirs']
         save(record)
         copy_self()
@@ -641,6 +732,15 @@ def wait_until_off(uuids):
         quiet = 0 if busy else quiet + 1
 
 
+def picked_in_settings(record, helper):
+    """Where one of our wallpapers was picked in GNOME's Settings. The picture goes away with us, so
+    everything Settings wrote for it goes back too: for the desktop, and for the lock screen."""
+    wrote = {(s['schema'], s['key']): s['wrote'] for s in record['settings']}
+    uris = [(s, k) for s, k in BACKGROUNDS if k.startswith('picture-uri')]
+    now = settings([{'op': 'get', 'schema': s, 'key': k} for s, k in uris], helper)
+    return {at[0] for at, n in zip(uris, now) if f'{WALLPAPERS.as_uri()}/' in (n.get('value') or '') and n['value'] != wrote.get(at)}
+
+
 def remove(record):
     """Undo, in reverse. Works on a half-finished install too."""
     notes = []
@@ -660,6 +760,7 @@ def remove(record):
             wait_until_off([f['uuid'] for f in record['folders']])
     except Problem as p:
         notes.append(str(p))
+    picked = picked_in_settings(record, helper)
     # 2. desktop settings, unless the person changed them since
     for s in reversed(record['settings']):
         at = {'schema': s['schema'], 'key': s['key'], 'path': s.get('path')}
@@ -668,10 +769,12 @@ def remove(record):
         swapped = s.get('ours') and re.match(f"'({s['ours']})", now.get('value') or '')
         # GNOME's own safety switch, not the person's choice
         tripped = s['key'] == 'disable-user-extensions'
-        if now.get('value') == s['wrote'] or swapped or tripped:
+        if now.get('value') == s['wrote'] or swapped or tripped or s['schema'] in picked:
             settings([{'op': 'set', **at, 'value': s['before']}], helper)
         elif now.get('value') != s['before']:
             notes.append(f"kept your own value for {s['key']}")
+    settings([{'op': 'set', 'schema': schema, 'key': key, 'value': was['value']}
+              for (schema, key), was in zip(BACKGROUNDS, record.get('backgrounds', [])) if schema in picked and not was.get('missing')], helper)
     # our copies of the person's pictures, unless the desktop still shows one
     showing = settings([{'op': 'get', 'schema': 'org.gnome.desktop.background', 'key': k} for k in ('picture-uri', 'picture-uri-dark')], helper)
     if not any(OWN_PICTURES.as_uri() in (s.get('effective') or '') for s in showing):
@@ -697,11 +800,16 @@ def remove(record):
         target, kept = Path(f['path']), KEPT / f['kept']
         if f['replaced'] and not kept.exists() and not kept.is_symlink():
             continue
-        drop(target)
+        notes += take_away(target, f)
         if f['replaced']:
+            if target.exists() or target.is_symlink():
+                notes.append(f'files you added to {target} are now in {aside(target).name}')
             shutil.move(kept, target)
-    remove_firefox(record)
-    remove_flatpak(record)
+    for part in (remove_firefox, remove_flatpak, remove_prompt):
+        try:
+            notes += part(record) or []
+        except (OSError, ValueError, configparser.Error) as problem:
+            notes.append(f'one step did not work ({part.__name__}: {problem})')
     for path in record.get('own_files', []):
         Path(path).unlink(missing_ok=True)
     if record.get('own_files'):
@@ -711,8 +819,6 @@ def remove(record):
     if record.get('old_widgets') and (KEPT / OLD_WIDGETS.name).exists() and not OLD_WIDGETS.exists():
         OLD_WIDGETS.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(KEPT / OLD_WIDGETS.name, OLD_WIDGETS)
-    if 'bashrc' in record:
-        drop_block(HOME / '.bashrc', record['bashrc'])
     mine = CONFIG / 'widgets.json'
     if record.get('starter') and mine.exists() and mine.read_bytes() == (HERE / 'widgets.json').read_bytes():
         mine.unlink()               # never touched
@@ -741,9 +847,13 @@ def uninstall(args):
         raise Problem('Orchard is not installed for this user.')
     if settings([{'op': 'check'}])[0] != 'DConfSettingsBackend':
         raise Problem('the settings store is not reachable. Run this in a terminal on the desktop.')
-    if LOGIN.exists():
+    record = json.loads(RECORD.read_text())
+    if record.get('firefox') and firefox_runs():
+        raise Problem('Firefox is open, and it would write its Orchard settings back when it closes. Close it and try again. Nothing was changed.')
+    if LOGIN.exists() and record.get('login'):      # on a shared PC it can be somebody else's
         login(argparse.Namespace(off='off'))
-    notes = remove(json.loads(RECORD.read_text()))
+        record = json.loads(RECORD.read_text())
+    notes = remove(record)
     print('Orchard is removed and your previous settings are back.')
     for note in notes:
         print(f'  note: {note}')
@@ -764,7 +874,7 @@ def apple(args):
             ('SF Mono' in families, "SF Mono, the terminal's font", 'the same page and steps')]),
         ('Extras you can switch on', [
             ((CONFIG.parent / 'pipewire/filter-chain.conf.d/orchard-equalizer.conf').exists(), 'Equalizer', 'orchard equalizer'),
-            (MARK[0] in ((HOME / '.bashrc').read_text() if (HOME / '.bashrc').exists() else ''), 'Mac-like terminal prompt', 'orchard prompt'),
+            (MARK[0] in ((HOME / '.bashrc').read_text(errors='replace') if (HOME / '.bashrc').exists() else ''), 'Mac-like terminal prompt', 'orchard prompt'),
             (firefox_done, 'Safari look in Firefox', 'open Firefox once, close it, then: orchard firefox'),
             (bool(shutil.which('ddcutil')), 'Brightness of a separate monitor', 'install ddcutil')])]
     for title, items in rows:
@@ -876,6 +986,8 @@ def login(args):
             raise Problem('the login screen is already the normal one.')
         if subprocess.run(['sudo', sys.executable, str(HERE / 'login.py'), 'off']).returncode:
             raise Problem('that did not work; the login screen was not changed back.')
+        if RECORD.exists():
+            save({**json.loads(RECORD.read_text()), 'login': False})
         return
     if not RECORD.exists():
         raise Problem('install Orchard first.')
@@ -908,6 +1020,7 @@ def login(args):
         print('The login screen belongs to the whole PC, so this needs your password.\nIf it ever fails to appear, the normal one comes back by itself.', flush=True)
         if subprocess.run(['sudo', sys.executable, str(HERE / 'login.py'), 'on', str(stage), getpass.getuser()]).returncode:
             raise Problem('the login screen was not changed.')
+        save({**json.loads(RECORD.read_text()), 'login': True})
     finally:
         shutil.rmtree(stage, ignore_errors=True)
 

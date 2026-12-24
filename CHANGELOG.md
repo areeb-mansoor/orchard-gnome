@@ -12,5 +12,5 @@ The first public version.
 - Three wallpapers, each light and dark.
 - Windows minimise into the Dock with the magic lamp effect.
 - Optional: the look on the login screen, an equalizer, a short terminal prompt, your own wallpapers.
-- An uninstaller that puts every setting and file back.
+- An uninstaller that puts your settings and files back, and keeps files you changed yourself.
 - Tested on clean installs of Ubuntu 26.04, Fedora 45 and Arch.

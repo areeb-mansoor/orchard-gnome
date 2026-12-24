@@ -4,7 +4,7 @@
 // Headset tile and card through HeadsetControl. Battery refreshes when Control
 // Center opens, so nothing polls in the background.
 //
-// The Arctis Nova 7 can't report sidetone, EQ or auto-off back, so the values
+// Some headsets (the Arctis Nova 7 is one) can't report sidetone, EQ or auto-off back, so the values
 // the user last chose are kept in GSettings just so the card can show them.
 
 import Clutter from 'gi://Clutter';

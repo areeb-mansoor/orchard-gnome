@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-FileCopyrightText: 2026 Lester Cordero Murillo and contributors
+# SPDX-License-Identifier: GPL-3.0-only
 """The glass recipes, as the text Blur my Shell keeps in its `pipelines` setting.
 
 Same recipes as frost.js, without touching any setting: the
@@ -37,16 +39,16 @@ CONTROL = dict(GG, magnify=0.09, refraction_width=11.0, rgb_drift=0.0,
                #  so it needs less to look as bright as before)
                # Apple's side shade: on iOS / macOS 26 it is a 0.67pt line that takes 0.31 off
                # the backdrop (0.19 over 0.5pt on the Mac Dock). One whole pixel is the thinnest line this
-               # 1x screen can draw, so it is drawn 1px wide and lighter, for about the same total darkening.
+               # 100 % screen can draw, so it is drawn 1px wide and lighter, for about the same total darkening.
                side_shade=0.16, side_width=1.0)
-# The Dock keeps exactly this recipe until the real Dock is measured
+# The start of the Dock's recipe (DOCK25 below, measured on a real Mac)
 CONTROL_R23 = dict(CONTROL)
 # A real Mac's Control Center tile (screenshots), per point from the edge
 # inwards: top and bottom +82 levels, then a glow of +18, +10, +6, +3, +2 that is as
 # strong at the bottom as at the top; the sides carry only a dark line (a 0.5pt line
 # 0.19 darker, half of that point being the desktop next to the tile). Here: a light
 # line that ADDS 0.20 on the edge pixel over a glow (0.21, 3.56px) that reaches it
-# too, and a side shade of 0.10. Tuned with macref/edges.py until the profiles agree.
+# too, and a side shade of 0.10. Tuned until the profiles agree.
 # Saturation, brightness and the veil come from the frost scale.
 # The Dock on a real Mac: the Control Center tile's edge, lighter: top and bottom +60 levels on the
 # edge point, then a glow of +12, +6, +3; a dark line on the ends, no light there. Its lens is not measured
@@ -55,7 +57,7 @@ DOCK25 = dict(CONTROL_R23, contour_inner=0.15, contour_add=1.0, highlight_even=1
               highlight_strength=0.11, highlight_width=3.56, side_shade=0.10)
 # The lens: on the Mac the rim bends the backdrop inward by the same amount on a small
 # tile as on a large one. Fitted on the tiles' edge bands at minimum and middle frost
-# (macref/lens.py, 30 width / depth pairs): a 15px band (12 x 1.25) that pulls the
+# (30 width / depth pairs): a 15px band (12 x 1.25) that pulls the
 # backdrop 40px inward at the very edge halves the difference from the Mac (24 -> 12).
 # At maximum frost the Mac's tiles show no lens at all (any lens there fits worse than
 # none), so the depth is on the frost scale: 40, 40, 0 (tokens.json "lens").
@@ -108,7 +110,7 @@ SPOT = dict(FROST, dock=1.0, center_opacity=1.0, magnify=0.07, refraction_width=
 
 
 def frost_values(style, f, mode, rim=None):
-    """(blur, gg_glass params) of one style at frost position f; same maths as golden-gate/frost.js."""
+    """(blur, gg_glass params) of one style at frost position f; same maths as the add-on's frost.js."""
     stops = T['frost'][style]
     f = min(1.0, max(0.0, f))
     a, b = stops[0], stops[-1]
@@ -134,7 +136,7 @@ def frost_values(style, f, mode, rim=None):
 
 
 def tint_under(tint, under, u):
-    """Tint under the desktop menu's own fill (colour `under` at alpha u) that sums to `tint`; see golden-gate/frost.js."""
+    """Tint under the desktop menu's own fill (colour `under` at alpha u) that sums to `tint`; see the add-on's frost.js."""
     A = tint['tint_a']
     a = max(0.0, 1 - (1 - A) / (1 - u))
     out = {'tint_a': round(a, 3)}
@@ -162,7 +164,7 @@ def presets(mode, frost=None):
         'pipeline_gg_cc_back': pipeline('Soft backing behind the Control Center (fixed)', 'gg_cc_back', BACK, 12),
         # the blurred screen behind a dialog (golden-gate dialogs.js): never tinted
         'pipeline_gg_backdrop': pipeline('Screen behind dialogs (fixed, no tint)', 'gg_backdrop', LOCK, 30),
-        # no tint in the glass: the lock screen's milky wash is its own CSS (mac-lockscreen)
+        # no tint in the glass: the lock screen's milky wash is its own CSS (the lock-screen add-on)
         'pipeline_gg_lock': pipeline('Lock screen avatar and password (fixed)', 'gg_lock', LOCK, T['frost']['lock']),
     }
 

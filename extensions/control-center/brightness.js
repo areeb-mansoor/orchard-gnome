@@ -22,7 +22,7 @@ const VCP_BRIGHTNESS = '10';
 const REDETECT_US = 60 * 1000000;      // retry detection at most once a minute
 const READ_GRACE_US = 3 * 1000000;     // don't read back right after writing
 const STEPS = 16;                      // keyboard steps, like macOS
-const TRIES = 3;                       // DDC over NVIDIA HDMI fails now and then
+const TRIES = 3;                       // talking to a monitor over HDMI fails now and then
 
 function ddcutilPath() {
     return GLib.getenv('MAC_CC_DDCUTIL') || GLib.find_program_in_path('ddcutil');

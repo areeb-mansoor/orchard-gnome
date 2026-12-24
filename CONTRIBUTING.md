@@ -31,6 +31,7 @@ make verify                           # the quick checks, and the package
 ## Test a change
 
 ```bash
+make package
 tests/container/install.sh ubuntu-26.04      # or fedora-45, arch; needs podman
 ```
 
