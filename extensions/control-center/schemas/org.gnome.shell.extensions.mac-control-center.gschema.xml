@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.mac-control-center"
+          path="/org/gnome/shell/extensions/mac-control-center/">
+    <key name="glass-frost" type="d">
+      <range min="0" max="1"/>
+      <default>0.5</default>
+      <summary>How frosted all glass is: 0 clearest, 1 most frosted (frost slider)</summary>
+    </key>
+    <key name="equalizer-enabled" type="b">
+      <default>false</default>
+      <summary>Whether the equalizer is on</summary>
+    </key>
+    <key name="equalizer-gains" type="ad">
+      <default>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]</default>
+      <summary>Equalizer bands from 32 Hz to 16 kHz, in dB (-12 to 12)</summary>
+    </key>
+    <key name="brightness-up" type="as">
+      <default><![CDATA[[]]]></default>
+      <summary>Raise monitor brightness</summary>
+    </key>
+    <key name="brightness-down" type="as">
+      <default><![CDATA[[]]]></default>
+      <summary>Lower monitor brightness</summary>
+    </key>
+    <key name="media-next" type="as">
+      <default><![CDATA[['XF86AudioNext']]]></default>
+      <summary>Next track, or forward 15 seconds</summary>
+    </key>
+    <key name="media-previous" type="as">
+      <default><![CDATA[['XF86AudioPrev']]]></default>
+      <summary>Previous track, or back 15 seconds</summary>
+    </key>
+    <key name="media-stop" type="as">
+      <default><![CDATA[[]]]></default>
+      <summary>Key that opens the app in media-stop-app</summary>
+    </key>
+    <key name="media-stop-app" type="s">
+      <default>''</default>
+      <summary>App that the media-stop key opens, for example org.gnome.Music.desktop</summary>
+    </key>
+    <key name="headset-sidetone" type="i">
+      <default>-1</default>
+      <summary>Last sidetone level set (0-128, -1 = never set)</summary>
+    </key>
+    <key name="headset-eq-preset" type="i">
+      <default>-1</default>
+      <summary>Last EQ preset set (0-3, -1 = never set)</summary>
+    </key>
+    <key name="headset-inactive-time" type="i">
+      <default>-1</default>
+      <summary>Last auto-off time set, in minutes (-1 = never set)</summary>
+    </key>
+  </schema>
+</schemalist>

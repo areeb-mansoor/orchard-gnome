@@ -1,0 +1,49 @@
+diff -ruN a/animator.js b/animator.js
+--- a/animator.js	2026-12-23 02:11:36.545285737 +0100
++++ b/animator.js	2026-12-23 02:11:36.549409803 +0100
+@@ -880,7 +880,13 @@
+ 
+       let any = next ?? prev;
+       if (!vertical && any) {
+-        actor.translationY = any.height / 2 - actor.height / 2;
++        // Orchard: the separator's box already places it a few px down
++        // (actor.y); centre it exactly on the neighbouring dock item instead
++        let parent = actor.get_parent();
++        let offset = parent
++          ? any.get_transformed_position()[1] - parent.get_transformed_position()[1]
++          : 0;
++        actor.translationY = offset + any.height / 2 - actor.height / 2 - actor.y;
+       } else if (vertical && any) {
+         // actor.translationX = any.width / 2 - actor.width / 2;
+       }
+diff -ruN a/services.js b/services.js
+--- a/services.js	2026-12-23 02:11:36.545467912 +0100
++++ b/services.js	2026-12-23 02:11:36.558167338 +0100
+@@ -215,13 +215,11 @@
+     let appname = `trash-dash2dock-lite.desktop`;
+     let app_id = tempPath(appname);
+     let fn = Gio.File.new_for_path(app_id);
+-    let open_app = 'nautilus --select';
++    // Orchard: without Files the launcher file is invalid and the whole Dock failed to load
++    let open_app = GLib.find_program_in_path('nautilus') ? 'nautilus --select' : 'gio open';
+ 
+-    let trash_action = `${extension_path}/apps/empty-trash.sh`;
+-    {
+-      let fn = Gio.File.new_for_path('.local/share/Trash');
+-      trash_action = `rm -rf "${fn.get_path()}"`;
+-    }
++    // Orchard: the system's own command instead of deleting a folder relative to the shell's
++    let trash_action = 'gio trash --empty';
+ 
+     let content = `[Desktop Entry]\nVersion=1.0\nTerminal=false\nType=Application\nName=Trash\nExec=${open_app} trash:///\nIcon=user-trash\nStartupWMClass=trash-dash2dock-lite\nActions=trash\n\n[Desktop Action trash]\nName=Empty Trash\nExec=${trash_action}\nTerminal=true\n`;
+     const [, etag] = fn.replace_contents(
+@@ -241,7 +239,8 @@
+     let app_id = tempPath(appname);
+     let fn = Gio.File.new_for_path(app_id);
+     // let open_app = 'xdg-open';
+-    let open_app = 'nautilus --select';
++    // Orchard: without Files the launcher file is invalid and the whole Dock failed to load
++    let open_app = GLib.find_program_in_path('nautilus') ? 'nautilus --select' : 'gio open';
+ 
+     let content = `[Desktop Entry]\nVersion=1.0\nTerminal=false\nType=Application\nName=${title}\nExec=${open_app} ${full_path}\nIcon=${icon}\nStartupWMClass=${name}-dash2dock-lite\n`;
+     const [, etag] = fn.replace_contents(

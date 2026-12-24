@@ -1,0 +1,53 @@
+{
+  "_comment": "Everything from other projects that goes into the package: where it comes from, its checksum, our patches. tools/bundle.py refuses anything whose checksum differs. 'uuid' is the author's own id for an add-on; the package gives its changed copy an id of ours ('ours'), so the author's updates and ours never overwrite each other.",
+  "look": {
+    "_comment": "Icons, pointer and window theme. Redrawn by their authors and released under the licences named here. Not from here: Apple's logo, wallpapers, fonts and sounds, which that project ships but says are not its to license.",
+    "name": "macos-tahoe-liquid-kde 0.67.0", "licence": "GPL-3.0; window theme MIT",
+    "git": "https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde.git",
+    "commit": "48aef6207aa995838dc9b24b4321bf03b0417ec2",
+    "paths": ["/src/offline/icons/", "/src/offline/cursors/", "/src/offline/gtk/", "/src/offline/firefox/",
+              "/src/offline/plasmoids/org.kde.mac.tahoe.liquid.taskmanager/contents/icons/dark/", "/LICENSE", "/NOTICE", "/THIRD_PARTY_NOTICES.md"],
+    "_left_out": "Pictures inside some icons that look like Apple's own artwork, not redrawn (sha1): video, photos, calendar, full bin (light, dark), camera lens. Icons with one of these are left out of the package.",
+    "left_out": ["d4daab0fb7e7f108227cf3302ae8c625cc2226b2", "e9fd05f9611d8afb5fe997c1b60ccfe893fa5d08", "3e5ebf2cf6bca6eb3303f6625cff451afad2a1a1",
+                 "5a18d5e78275281953d56efe4be7d1d3ba794fa5", "7b33e9c772eea53bf3b4b69881921e75f74fe612", "854b90e08980c95e776fa9499010604bd1d97136"]
+  },
+  "font": {
+    "name": "Inter 4.1", "licence": "OFL-1.1",
+    "url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip", "sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+    "files": ["InterVariable.ttf", "InterVariable-Italic.ttf", "LICENSE.txt"]
+  },
+  "wallpapers": [
+    {"file": "bridge-light.jpg", "name": "Golden Gate Bridge at Purple sunset, by Umer Sayyam", "licence": "CC0-1.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Purple_sunset.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Golden_Gate_Bridge_at_Purple_sunset.jpg",
+     "sha256": "4e16e6c4d85e2951b92a56bfbb658d9d87b837e301e036268453877642026eee"},
+    {"file": "bridge-dark.jpg", "name": "Golden Gate Bridge, by Jan Senderek", "licence": "CC0-1.0",
+     "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_(Unsplash).jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Golden_Gate_Bridge_%28Unsplash%29.jpg",
+     "sha256": "553880f6bbb4f6027978b53fe8bb9cbefb496b6841d4db2f3846c43701e8d193"}
+  ],
+  "addons": [
+    {"uuid": "compiz-alike-magic-lamp-effect@hermes83.github.com", "ours": "compiz-alike-magic-lamp-effect@orchard-gnome", "name": "Magic Lamp 25 (minimise into the Dock)", "licence": "GPL-3.0-or-later", "gnome": ["50", "51"],
+     "url": "https://extensions.gnome.org/extension-data/compiz-alike-magic-lamp-effecthermes83.github.com.v25.shell-extension.zip",
+     "sha256": "a3a445a0f0329b581fec6edd2c33f143eec9b267cbb9b028bb6d7bff990cc420"},
+    {"uuid": "blur-my-shell@aunetx", "ours": "blur-my-shell@orchard-gnome", "name": "Blur my Shell 80", "licence": "GPL-3.0", "gnome": ["50", "51"],
+     "url": "https://extensions.gnome.org/extension-data/blur-my-shellaunetx.v80.shell-extension.zip",
+     "sha256": "7e4a3474bc8a4771abab1c13c2e1c6db6e73ece532ee00714042f39ec94bde4e"},
+    {"uuid": "dash2dock-lite@icedman.github.com", "ours": "dash2dock-lite@orchard-gnome", "name": "Dash2Dock Animated 92", "licence": "GPL-3.0", "gnome": ["50", "51"],
+     "url": "https://extensions.gnome.org/extension-data/dash2dock-liteicedman.github.com.v92.shell-extension.zip",
+     "sha256": "14db6849ba6edcb63f25032007e182d2b7d842568e9c1386587d7a08c6c53abe", "patches": ["dock.patch"]},
+    {"uuid": "search-light@icedman.github.com", "ours": "search-light@orchard-gnome", "name": "Search Light 101", "licence": "GPL-3.0", "gnome": ["50", "51"],
+     "url": "https://codeload.github.com/icedman/search-light/tar.gz/4e93e0e3e2fba8512dfd588177b7a6a2a71c9f1e",
+     "sha256": "cdea2603ff227977582fbf51f6ce0ffd6995f8f7b575ab70bb2f64fbd4e45461", "patches": ["spotlight-gnome-51.patch"],
+     "leave_out": [".eslintrc.yml", ".github", ".gitignore", "HACKING.md", "lint", "Makefile", "NOTES.md", "screenshots", "tests", "transpile.py"]},
+    {"uuid": "logomenu@aryan_k", "ours": "logomenu@orchard-gnome", "name": "Logo Menu 45", "licence": "GPL-2.0 (no version named, so any)", "licence_file": "LICENSES/GPL-2.0.txt", "gnome": ["50", "51"],
+     "url": "https://extensions.gnome.org/extension-data/logomenuaryan_k.v45.shell-extension.zip",
+     "sha256": "78e6507d9aa033a17e7e2997ac5a1190b327b97ba019a313f1a9285854753ed2", "patches": ["logomenu.patch"]},
+    {"uuid": "rounded-window-corners@fxgn", "ours": "rounded-window-corners@orchard-gnome", "name": "Rounded Window Corners Reborn 25", "licence": "GPL-3.0", "licence_file": "LICENSE", "gnome": ["50"],
+     "url": "https://extensions.gnome.org/extension-data/rounded-window-cornersfxgn.v25.shell-extension.zip",
+     "sha256": "648c9f30ed3b1489fbfd1f63437fe9d8520857f0644c08774a23f369a0f531b3"},
+    {"uuid": "rounded-window-corners@fxgn", "ours": "rounded-window-corners@orchard-gnome", "name": "Rounded Window Corners Reborn 26", "licence": "GPL-3.0", "licence_file": "LICENSE", "gnome": ["51"],
+     "url": "https://extensions.gnome.org/extension-data/rounded-window-cornersfxgn.v26.shell-extension.zip",
+     "sha256": "5c9e7b1b3def34c7fabb2054bb128a65394017eadd902f1606b0aedd506d8c2f"}
+  ]
+}

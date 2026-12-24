@@ -1,0 +1,13 @@
+diff -ruN a/extension.js b/extension.js
+--- a/extension.js	2026-12-23 02:11:36.571958094 +0100
++++ b/extension.js	2026-12-23 02:11:36.576578168 +0100
+@@ -134,7 +134,8 @@
+             this.menu?.toggle();
+             return Clutter.EVENT_STOP;
+         }
+-        return super.vfunc_event(event);
++        // Orchard: the parent class has no 'event' vfunc on GNOME 50; chaining up threw on every event
++        return Clutter.EVENT_PROPAGATE;
+     }
+ 
+     _aboutThisDistro() {

@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Palette]
+Name=macOS Terminal
+Primary=true
+
+# Light: Terminal.app "Basic" profile
+[Light]
+Foreground=#000000
+Background=#ffffff
+Cursor=#7f7f7f
+Color0=#000000
+Color1=#990000
+Color2=#00a600
+Color3=#999900
+Color4=#0000b2
+Color5=#b200b2
+Color6=#00a6b2
+Color7=#bfbfbf
+Color8=#666666
+Color9=#e50000
+Color10=#00d900
+Color11=#e5e500
+Color12=#0000ff
+Color13=#e500e5
+Color14=#00e5e5
+Color15=#e5e5e5
+
+# Dark: Terminal.app "Basic" profile in dark appearance
+[Dark]
+Foreground=#f2f2f2
+Background=#1e1e1e
+Cursor=#a0a0a0
+Color0=#000000
+Color1=#c23621
+Color2=#25bc24
+Color3=#adad27
+Color4=#492ee1
+Color5=#d338d3
+Color6=#33bbc8
+Color7=#cbcccd
+Color8=#818383
+Color9=#fc391f
+Color10=#31e722
+Color11=#eaec23
+Color12=#5833ff
+Color13=#f935f8
+Color14=#14f0f0
+Color15=#e9ebeb

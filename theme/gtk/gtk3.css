@@ -1,0 +1,38 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Golden Gate on GNOME: MacTahoeLiquidKde leaves CSD windows at 60%
+ * alpha for KWin's blur; mutter has none, so make them opaque.
+ * Real windows only: menus and tooltips are popup windows too, and filling
+ * those put an opaque rectangle with the window's corner radii behind the
+ * rounded menu (broken corners on right-click menus). */
+window.background.csd:not(.popup) { background-color: @theme_bg_color; }
+/* The menu itself carries the opaque fill instead, inside its own rounded
+ * shape (the theme leaves it at 55% alpha for a blur mutter does not have). */
+.background.csd > menu, .background.popup > menu { background-color: @theme_bg_color; }
+
+/* The desktop right-click menu (and the menu on a desktop icon) is
+ * glass style 2, like every shell menu. It is a menu of the desktop-icons
+ * helper (class "desktopmenu"); Blur my Shell puts the glass behind that
+ * popup (its app-menu blur, whitelisted for that one app), tint included.
+ * The menu still has to paint something: Blur my Shell cuts the glass to the
+ * alpha of what the menu draws (alpha x 4), so a fully transparent menu gets
+ * no glass at all. It paints the theme background at 26%; the glass under it
+ * (pipeline_gg_frost_menu, golden-gate frost.js) carries exactly that much
+ * less tint. Keep 0.26 and the theme colours in step with tokens.json
+ * frost.menu_under. The rim is drawn by the glass, so no inset line. Every
+ * other GTK 3 menu keeps the opaque fill. */
+.background.csd > menu.desktopmenu, .background.popup > menu.desktopmenu {
+  background-color: alpha(@theme_bg_color, 0.26);
+  border-radius: 12px;
+  border: none;
+  box-shadow: none;
+}
+/* ...and no black outline around it. In dark mode the theme draws a 75% black
+ * ring and a drop shadow on every GTK 3 popup window (in light mode it draws
+ * neither). The shadow keeps its geometry and loses its colour, for every
+ * popup: a rule for the desktop menu alone changes the popup's shadow size
+ * after GTK has already sized the menu (its class is only added once it is
+ * shown), which laid the menu out 84px too small or 168px too large. */
+.csd.popup decoration {
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0), 0 8px 15px rgba(0, 0, 0, 0);
+}

@@ -1,0 +1,15 @@
+{
+  "uuid": "orchard-desktop@orchard-gnome",
+  "name": "Orchard Desktop",
+  "description": "The look itself: menu bar, app launcher, menus, dialogs, motion, desktop widgets, and the glass for Blur my Shell.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog",
+    "gdm"
+  ],
+  "url": "https://github.com/areeb-mansoor/orchard-gnome"
+}

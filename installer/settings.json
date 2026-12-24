@@ -1,0 +1,66 @@
+{
+  "_comment": "Settings the installer changes. 'extension' = the add-on whose settings these are: its whole settings tree is saved first and put back on uninstall. Values are GVariant text.",
+  "desktop": [
+    {"schema": "org.gnome.desktop.wm.preferences", "key": "button-layout", "value": "'close,minimize,maximize:'", "why": "window buttons on the left"},
+    {"schema": "org.gnome.desktop.interface", "key": "gtk-theme", "value": "'MacTahoeLiquidKde-Light'", "dark": "'MacTahoeLiquidKde-Dark'", "ours": "MacTahoeLiquidKde-", "why": "the look inside app windows"},
+    {"schema": "org.gnome.desktop.interface", "key": "icon-theme", "value": "'MacTahoeLiquidKde-Icons'", "dark": "'GoldenGate-dark'", "ours": "MacTahoeLiquidKde-|GoldenGate-", "why": "app and system icons"},
+    {"schema": "org.gnome.desktop.interface", "key": "cursor-theme", "value": "'MacTahoe-cursors'", "dark": "'MacTahoe-dark-cursors'", "ours": "MacTahoe-", "why": "the pointer"},
+    {"schema": "org.gnome.desktop.interface", "key": "font-name", "value": "'Inter Variable 10'", "better": ["SF Pro Text", "'SF Pro Text 10'"], "why": "the font"},
+    {"schema": "org.gnome.desktop.interface", "key": "document-font-name", "value": "'Inter Variable 10'", "better": ["SF Pro Text", "'SF Pro Text 10'"], "why": "the document font"},
+    {"schema": "org.gnome.desktop.interface", "key": "monospace-font-name", "value": null, "better": ["SF Mono", "'SF Mono 11'"], "why": "the terminal's font"},
+    {"schema": "org.gnome.desktop.interface", "key": "font-antialiasing", "value": "'grayscale'", "why": "softer text, without coloured edges"},
+    {"schema": "org.gnome.desktop.interface", "key": "font-hinting", "value": "'slight'", "why": "letters keep their shape"},
+    {"schema": "org.gnome.desktop.wm.preferences", "key": "titlebar-font", "value": "'Inter Variable Semi-Bold 11'", "better": ["SF Pro Display", "'SF Pro Display Semibold 11'"], "why": "the window title font"},
+    {"schema": "org.gnome.desktop.interface", "key": "clock-show-weekday", "value": "true", "why": "the day of the week next to the clock"},
+    {"schema": "org.gnome.mutter", "key": "center-new-windows", "value": "true", "why": "new windows open in the middle"},
+    {"schema": "org.gnome.shell.extensions.ding", "key": "start-corner", "value": "'top-right'", "why": "desktop icons start at the top right (Ubuntu)"},
+    {"schema": "org.gnome.shell", "key": "disable-user-extensions", "value": "false", "why": "extensions must be allowed to run"}
+  ],
+  "replaces": ["ubuntu-dock@ubuntu.com", "dash-to-dock@micxgx.gmail.com", "dash-to-panel@jderose9.github.com", "deskwidgets@toksik.github.io", "user-theme@gnome-shell-extensions.gcampax.github.com"],
+  "extensions": {
+    "blur-my-shell@orchard-gnome": {
+      "org.gnome.shell.extensions.blur-my-shell": {"settings-version": "15"},
+      "org.gnome.shell.extensions.blur-my-shell.popup": {
+        "pipeline": "'pipeline_gg_frost'", "pipeline-auto-mode": "false", "override-background": "false", "override-corner-radii": "true",
+        "preserve-shell-theme": "true", "style-popup": "2",
+        "calendar-corner-radius": "22", "corner-radius": "22", "dialog-corner-radius": "26", "menu-corner-radius": "12",
+        "notification-corner-radius": "22", "osd-corner-radius": "18", "osd-window-corner-radius": "18",
+        "quick-settings-corner-radius": "24", "screenshot-corner-radius": "24", "submenu-corner-radius": "22"},
+      "org.gnome.shell.extensions.blur-my-shell.applications": {
+        "blur": "true", "blur-menus": "true", "enable-all": "false", "menu-corner-radius": "12", "pipeline": "'pipeline_gg_frost_menu'",
+        "pipeline-auto-mode": "false", "whitelist": "['com.rastersoft.ding', 'title:Desktop Icons *']"},
+      "org.gnome.shell.extensions.blur-my-shell.appfolder": {"blur": "false", "override-background": "true", "style-dialogs": "0"},
+      "org.gnome.shell.extensions.blur-my-shell.coverflow-alt-tab": {"blur": "false"},
+      "org.gnome.shell.extensions.blur-my-shell.dash-to-dock": {"blur": "false"},
+      "org.gnome.shell.extensions.blur-my-shell.lockscreen": {"blur": "false"},
+      "org.gnome.shell.extensions.blur-my-shell.overview": {"blur": "false", "override-overview-component-style": "true", "style-components": "3"},
+      "org.gnome.shell.extensions.blur-my-shell.panel": {"blur": "false", "contrast-panel": "false"},
+      "org.gnome.shell.extensions.blur-my-shell.screenshot": {"blur": "false"},
+      "org.gnome.shell.extensions.blur-my-shell.window-list": {"blur": "false"}
+    },
+    "dash2dock-lite@orchard-gnome": {
+      "org.gnome.shell.extensions.dash2dock-lite": {
+        "animate-icons": "true", "animation-magnify": "0.25", "apps-icon": "true", "apps-icon-front": "true",
+        "autohide-dash": "true", "autohide-dodge": "true", "background-color": "(0.11764705882352941, 0.12549019607843137, 0.14901960784313725, 0.0)",
+        "border-radius": "4.0", "dock-padding": "1.0", "downloads-icon": "true", "edge-distance": "0.9", "icon-size": "0.0",
+        "icon-spacing": "0.0", "lamp-app-animation": "true", "open-app-animation": "true",
+        "running-indicator-color": "(0.92, 0.92, 0.92, 0.9)", "running-indicator-size": "0", "running-indicator-style": "2",
+        "separator-color": "(1.0, 1.0, 1.0, 0.35)", "separator-thickness": "1", "trash-icon": "true"}
+    },
+    "search-light@orchard-gnome": {
+      "org.gnome.shell.extensions.search-light": {
+        "animation-speed": "220.0", "background-color": "(1.0, 1.0, 1.0, 0.0)", "blur-background": "false", "border-color": "(0.0, 0.0, 0.0, 0.0)",
+        "border-radius": "6.0", "border-thickness": "0", "entry-font-size": "3", "font-size": "0", "monitor-count": "1",
+        "scale-height": "0.1", "scale-width": "0.08"}
+    },
+    "logomenu@orchard-gnome": {
+      "org.gnome.shell.extensions.logo-menu": {"menu-button-icon-size": "21", "show-activities-button": "false"}
+    },
+    "rounded-window-corners@orchard-gnome": {
+      "org.gnome.shell.extensions.rounded-window-corners-reborn": {
+        "focused-shadow": "{'horizontalOffset': 0, 'verticalOffset': 8, 'blurOffset': 20, 'spreadRadius': 0, 'opacity': 24}",
+        "unfocused-shadow": "{'horizontalOffset': 0, 'verticalOffset': 4, 'blurOffset': 12, 'spreadRadius': 0, 'opacity': 18}",
+        "global-rounded-corner-settings": "{'padding': <{'left': <uint32 1>, 'right': <uint32 1>, 'top': <uint32 1>, 'bottom': <uint32 1>}>, 'keepRoundedCorners': <{'maximized': <false>, 'fullscreen': <false>}>, 'borderRadius': <uint32 24>, 'smoothing': <0>, 'borderColor': <[0.5, 0.5, 0.5, 1.0]>, 'enabled': <true>}"}
+    }
+  }
+}

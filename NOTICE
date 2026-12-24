@@ -1,0 +1,45 @@
+Orchard: a macOS-style desktop for GNOME
+
+Copyright (C) 2026 Areeb Mansoor and Orchard contributors, for their original
+contributions. Upstream authors keep the copyright in their own work; this
+notice does not replace theirs.
+
+Orchard as a whole is distributed under the GNU General Public License,
+version 3 (see LICENSE). Files that say "GPL-3.0-or-later" may also be used
+under any later version. Individual files and components carry their own
+notices; THIRD_PARTY_NOTICES.md lists every part that comes from another
+project, who made it, where it came from and under which terms.
+
+Orchard builds on, and is grateful to:
+
+  MacTahoe GTK, icon and Firefox themes   Vince Liuice and contributors
+  macos-tahoe-liquid-kde and
+  macos-golden-gate-liquid-kde            Lester Cordero Murillo and contributors
+  GNOME Shell                             the GNOME Shell contributors
+  Blur my Shell                           aunetx and contributors
+  dash2dock-lite, Search Light            icedman and contributors
+  Logo Menu                               Aryan Kaushik and contributors
+  Rounded Window Corners Reborn           flexagoon, yilozt and contributors
+  Compiz alike magic lamp effect          hermes83 and contributors
+  DeskWidgets                             the DeskWidgets contributors
+  Inter                                   Rasmus Andersson and contributors
+  Material Design Icons                   Pictogrammers and contributors
+
+Orchard is an independent project. It is not an official release of any of
+the projects above and is not endorsed by them.
+
+Orchard is not affiliated with, sponsored by or endorsed by Apple Inc. macOS,
+Mac, Finder, Spotlight, Safari and related names and logos are trademarks of
+Apple Inc., used here only to describe what the project resembles.
+
+Orchard contains no files made by Apple: no fonts, wallpapers, sounds or icon
+files. It does contain drawings by other open-source projects that resemble
+Apple's icons, among them an apple-shaped logo in the menu bar and a smiling
+file manager icon. The drawings are under the licences those projects gave
+them; the shapes they resemble are trademarks of Apple Inc., and no right to
+those is given here. Logos of other apps and systems in the icon set belong
+to their owners.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for details.

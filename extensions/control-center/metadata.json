@@ -1,0 +1,16 @@
+{
+  "uuid": "orchard-control-center@orchard-gnome",
+  "name": "Orchard Control Center",
+  "description": "Quick settings as a Control Center: click a round icon to switch something, click its name for the details.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog",
+    "gdm"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.mac-control-center",
+  "url": "https://github.com/areeb-mansoor/orchard-gnome"
+}

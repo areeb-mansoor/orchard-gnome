@@ -1,0 +1,929 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* macOS Control Center look for GNOME quick settings.
+   Every selector starts with .mac-cc-panel (set on the menu by extension.js)
+   so it outranks the shell theme on the desktop, lock and login screens.
+
+   Glass: Blur my Shell draws pipeline_gg_control behind every module (blur,
+   edge lens and the dark/light double outline, from orchard-desktop@orchard-gnome) and
+   extension.js gives each surface the module's own radius. CSS adds only the
+   fill and the hover / press wash. No CSS borders or shadows on glass: the
+   outline belongs to the shader, so shape and line can never disagree. */
+
+/* ---------- Panel: no background, tiles float ---------- */
+.mac-cc-panel {
+  padding: 8px 4px 12px 4px;
+  margin: 6px 6px 24px 24px;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* ---------- Glass surface: tiles, sliders, round buttons ---------- */
+.mac-cc-panel .quick-settings-grid .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle:checked,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu:checked,
+.mac-cc-panel .quick-settings-grid .quick-slider,
+.mac-cc-panel .quick-settings-grid .mac-cc-media,
+.mac-cc-panel .quick-settings-system-item .icon-button {
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.01) !important;   /* Golden Gate dark fill */
+  background-gradient-direction: none;
+  border: 1px solid transparent !important;                /* keeps MacTahoe's 1px inset */
+  box-shadow: none !important;
+  transition-duration: 140ms;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle:hover,
+.mac-cc-panel .quick-settings-grid .quick-toggle:checked:hover,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu:hover,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu:checked:hover,
+.mac-cc-panel .quick-settings-grid .mac-cc-media:hover,
+.mac-cc-panel .quick-settings-system-item .icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle:active,
+.mac-cc-panel .quick-settings-grid .quick-toggle:checked:active,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu:active,
+.mac-cc-panel .quick-settings-grid .mac-cc-media:active,
+.mac-cc-panel .quick-settings-system-item .icon-button:active {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.mac-cc-panel .quick-settings-system-item .icon-button {
+  padding: 10px;
+}
+
+.mac-cc-panel .quick-settings-system-item .icon-button StIcon {
+  icon-size: 16px;
+}
+
+/* ---------- Tile layout: every tile uses the same insets ----------
+   Plain tiles (Dark Style, Do Not Disturb) are the reference:
+   12px tile padding, icon, 8px gap, name. */
+.mac-cc-panel .quick-settings-grid .quick-toggle {
+  padding: 12px !important;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle > StBoxLayout {
+  padding: 0 !important;
+  spacing: 8px;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu {
+  padding: 0 !important;
+}
+
+/* In a menu tile the inner toggle is just the icon's hit area */
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:active,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked:hover {
+  padding: 12px 0 12px 12px !important;
+  color: white !important;
+  background-color: transparent !important;
+  background-gradient-direction: none;
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The name area that opens the details */
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener {
+  padding: 0 12px 0 8px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: white;
+}
+
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener:focus {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener .quick-toggle-title {
+  font-weight: 700;
+}
+
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener .quick-toggle-subtitle {
+  font-weight: 400;
+  font-size: 0.818em;
+}
+
+/* ---------- Round icon badge ---------- */
+.mac-cc-panel .quick-settings-grid .quick-toggle .quick-toggle-icon,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle .quick-toggle-icon {
+  icon-size: 16px;
+  padding: 8px;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border-radius: 9999px;
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover .quick-toggle-icon {
+  background-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle:checked .quick-toggle-icon,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked:hover .quick-toggle-icon {
+  /* macOS 26+: a white disc with the accent-coloured glyph */
+  color: #007aff !important;
+  background-color: white !important;
+}
+
+/* The old arrow segment and its divider never show */
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle-separator {
+  width: 0;
+  background-color: transparent;
+}
+
+/* Details card (Wi-Fi list etc.): glass style 2, like every menu:
+   Blur my Shell's popup glass (pipeline_gg_frost) + the style 2 tint */
+.mac-cc-cards .quick-toggle-menu {
+  background-color: rgba(72, 72, 78, 0.44) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* with glass, the tint is part of it (it follows the frost slider) */
+.mac-cc-cards .quick-toggle-menu.bms-popup-blurred,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu.bms-popup-blurred {
+  background-color: transparent !important;
+}
+
+/* ---------- Sliders (same look on desktop, lock and login screens) ---------- */
+.mac-cc-panel .quick-settings-grid .quick-slider {
+  border-radius: 9999px;
+  padding: 12px !important;
+  min-height: 40px;
+}
+
+.mac-cc-panel .quick-slider .slider {
+  /* Tall enough for the 22px knob shown while dragging (the slider is a
+     canvas, anything outside its height is cut off) */
+  height: 24px;
+  color: transparent;
+  border-radius: 8px;
+  -slider-handle-radius: 8px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.12);
+  -barlevel-active-background-color: white;
+  -barlevel-overdrive-color: #ED5F5D;
+  -barlevel-overdrive-separator-width: 1px;
+}
+
+.mac-cc-panel .quick-slider .slider:hover {
+  color: white;
+}
+
+.mac-cc-panel .quick-slider .icon-button,
+.mac-cc-panel .quick-slider .icon-button:hover {
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
+  color: white;
+  background-color: transparent;
+}
+
+.mac-cc-panel .quick-slider .icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Geometry (one gap, one inset) ---------- */
+.mac-cc-panel .quick-settings-grid {
+  spacing-rows: 12px;
+  spacing-columns: 12px;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu {
+  min-width: 100px;
+  max-width: 172px;
+  min-height: 40px;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle {
+  min-width: 0;
+  min-height: 40px;
+}
+
+.mac-cc-panel .quick-settings-grid .quick-slider {
+  min-height: 40px;
+}
+
+.mac-cc-panel .quick-slider > StBoxLayout {
+  spacing: 4px;
+}
+
+.mac-cc-panel .quick-slider .slider-bin {
+  min-height: 16px;
+  padding: 4px;
+  border-radius: 9999px;
+}
+
+.mac-cc-panel .quick-slider .icon-button {
+  padding: 6px;
+  margin: 8px 0;
+}
+
+.mac-cc-panel .quick-slider .icon-button StIcon {
+  icon-size: 16px;
+}
+
+.mac-cc-panel .quick-settings-system-item > StBoxLayout {
+  spacing: 8px;
+}
+
+.mac-cc-panel .quick-settings-system-item .icon-button {
+  min-width: 28px !important;
+  min-height: 28px !important;
+}
+
+/* ---------- Light appearance (Dark Style off) ----------
+   Same glass with a milky fill and dark text. .mac-cc-light is set by
+   extension.js from color-scheme. */
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:checked,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu:checked,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-slider,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .mac-cc-media,
+.mac-cc-panel.mac-cc-light .quick-settings-system-item .icon-button {
+  color: rgba(0, 0, 0, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.45) !important;   /* milky, so dark text reads */
+  box-shadow: none !important;
+}
+
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:checked:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu:checked:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .mac-cc-media:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-system-item .icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:active,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:checked:active,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu:active,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .mac-cc-media:active,
+.mac-cc-panel.mac-cc-light .quick-settings-system-item .icon-button:active {
+  background-color: rgba(255, 255, 255, 0.70) !important;
+}
+
+/* Inner icon hit-area of menu tiles stays transparent, text goes dark */
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:active,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked:hover {
+  color: rgba(0, 0, 0, 0.85) !important;
+  background-color: transparent !important;
+  background-gradient-direction: none;
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+.mac-cc-panel.mac-cc-light .quick-toggle-has-menu .mac-cc-opener,
+.mac-cc-panel.mac-cc-light .quick-toggle-title,
+.mac-cc-panel.mac-cc-light .quick-toggle-subtitle {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.mac-cc-panel.mac-cc-light .quick-toggle-has-menu .mac-cc-opener .quick-toggle-subtitle,
+.mac-cc-panel.mac-cc-light .quick-toggle .quick-toggle-subtitle {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* Round icon badge: soft grey off, accent on */
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle .quick-toggle-icon,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle .quick-toggle-icon {
+  color: rgba(0, 0, 0, 0.8) !important;
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover .quick-toggle-icon {
+  background-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle:checked .quick-toggle-icon,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked .quick-toggle-icon,
+.mac-cc-panel.mac-cc-light .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked:hover .quick-toggle-icon {
+  color: white !important;
+  background-color: #007aff !important;
+}
+
+/* Sliders: white fill on a soft grey track, dark glyphs */
+.mac-cc-panel.mac-cc-light .quick-slider .slider {
+  -barlevel-background-color: rgba(0, 0, 0, 0.12);
+  -barlevel-active-background-color: white;
+}
+
+.mac-cc-panel.mac-cc-light .quick-slider StIcon,
+.mac-cc-panel.mac-cc-light .quick-slider .icon-button,
+.mac-cc-panel.mac-cc-light .quick-slider .icon-button:hover,
+.mac-cc-panel.mac-cc-light .quick-settings-system-item .icon-button StIcon {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.mac-cc-panel.mac-cc-light .quick-slider .icon-button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Details card */
+.mac-cc-cards.mac-cc-light .quick-toggle-menu {
+  color: rgba(0, 0, 0, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.52) !important;   /* style 2 light tint */
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item:hover,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item:focus,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item StLabel,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item StIcon,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .header,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .header .title,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .header .subtitle,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu StIcon,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu StLabel {
+  color: rgba(0, 0, 0, 0.85) !important;
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .header .icon {
+  color: white !important;
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item:hover,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-menu-item:focus {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- No glass available (login screen) ----------
+   Blur my Shell doesn't run on the login screen, so there's nothing behind
+   the modules: draw frosted dark glass in CSS (lit top edge, soft shadow). */
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle:checked,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu:checked,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-slider,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .mac-cc-media,
+.mac-cc-panel.mac-cc-noglass .quick-settings-system-item .icon-button {
+  /* St draws the gradient instead of background-color, so the gradient
+     carries the darkness: lit top fading into deeper glass */
+  background-color: rgba(34, 34, 34, 0.62) !important;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(70, 70, 84, 0.70);
+  background-gradient-end: rgba(26, 26, 26, 0.62);
+  /* no shader here, so this one outline is CSS: the same 22% light line */
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+
+/* Inner hit area of menu tiles stays clear */
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu .quick-toggle,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu .quick-toggle:active,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked {
+  background-color: transparent !important;
+  background-gradient-direction: none;
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle:hover,
+.mac-cc-panel.mac-cc-noglass .quick-settings-grid .quick-toggle-has-menu:hover,
+.mac-cc-panel.mac-cc-noglass .quick-settings-system-item .icon-button:hover {
+  background-gradient-start: rgba(86, 86, 102, 0.74);
+  background-gradient-end: rgba(36, 36, 46, 0.66);
+}
+
+/* ---------- Now Playing (nowplaying.js) ----------
+   A two-column module: art, title/artist, previous / play / next. Same
+   glass as the tiles (added to the lists above); rounded rectangle with a
+   24px radius (extension.js gives its glass the same radius). */
+.mac-cc-panel .quick-settings-grid .mac-cc-media {
+  border-radius: 24px;
+  padding: 12px !important;
+  min-height: 42px;
+}
+
+.mac-cc-panel .mac-cc-media-box {
+  spacing: 12px;
+}
+
+.mac-cc-panel .mac-cc-media-art {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.mac-cc-panel .mac-cc-media-art.mac-cc-media-has-art {
+  background-color: transparent;
+}
+
+.mac-cc-panel .mac-cc-media-art-placeholder {
+  icon-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mac-cc-panel .mac-cc-media-text {
+  spacing: 1px;
+}
+
+.mac-cc-panel .mac-cc-media-title {
+  font-weight: 700;
+  color: white;
+}
+
+.mac-cc-panel .mac-cc-media-artist {
+  font-size: 0.818em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mac-cc-panel .mac-cc-media-empty .mac-cc-media-title {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mac-cc-panel .mac-cc-media-controls {
+  spacing: 2px;
+}
+
+/* Media buttons (tile and card): round, glyph only, light wash on hover */
+.mac-cc-panel .mac-cc-media-btn,
+.mac-cc-cards .mac-cc-media-btn {
+  padding: 7px;
+  border-radius: 9999px;
+  color: white;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  transition-duration: 120ms;
+}
+
+.mac-cc-panel .mac-cc-media-btn StIcon,
+.mac-cc-cards .mac-cc-media-btn StIcon {
+  icon-size: 16px;
+}
+
+.mac-cc-panel .mac-cc-media-btn.mac-cc-media-play StIcon {
+  icon-size: 20px;
+}
+
+.mac-cc-panel .mac-cc-media-btn:hover,
+.mac-cc-cards .mac-cc-media-btn:hover,
+.mac-cc-panel .mac-cc-media-btn:focus,
+.mac-cc-cards .mac-cc-media-btn:focus {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.mac-cc-panel .mac-cc-media-btn:active,
+.mac-cc-cards .mac-cc-media-btn:active {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.mac-cc-panel .mac-cc-media-btn:insensitive,
+.mac-cc-cards .mac-cc-media-btn:insensitive {
+  color: rgba(255, 255, 255, 0.3);
+  background-color: transparent;
+}
+
+/* Detail card */
+.mac-cc-cards .mac-cc-media-card {
+  padding: 8px 12px 6px 12px;
+  spacing: 10px;
+}
+
+.mac-cc-cards .mac-cc-media-app,
+.mac-cc-cards .mac-cc-media-card-title,
+.mac-cc-cards .mac-cc-media-card-artist {
+  text-align: center;
+}
+
+.mac-cc-cards .mac-cc-media-app {
+  font-size: 0.818em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mac-cc-cards .mac-cc-media-art-big {
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  margin-bottom: 4px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.mac-cc-cards .mac-cc-media-art-big.mac-cc-media-has-art {
+  background-color: transparent;
+}
+
+.mac-cc-cards .mac-cc-media-art-big .mac-cc-media-art-placeholder {
+  icon-size: 64px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mac-cc-cards .mac-cc-media-card-title {
+  font-weight: 700;
+  font-size: 1.09em;
+  color: white;
+}
+
+.mac-cc-cards .mac-cc-media-card-text {
+  spacing: 2px;
+}
+
+.mac-cc-cards .mac-cc-media-card-artist {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mac-cc-cards .mac-cc-media-scrub {
+  spacing: 8px;
+}
+
+.mac-cc-cards .mac-cc-media-time {
+  font-size: 0.727em;
+  font-feature-settings: "tnum";
+  color: rgba(255, 255, 255, 0.6);
+  min-width: 36px;
+}
+
+.mac-cc-cards .mac-cc-media-time-end {
+  text-align: right;
+}
+
+.mac-cc-cards .mac-cc-scrubber {
+  /* Tall enough for the knob that grows while dragging */
+  height: 24px;
+  color: transparent;
+  -slider-handle-radius: 0px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.16);
+  -barlevel-active-background-color: rgba(255, 255, 255, 0.85);
+  -barlevel-overdrive-color: transparent;
+}
+
+.mac-cc-cards .mac-cc-media-transport {
+  spacing: 10px;
+}
+
+.mac-cc-cards .mac-cc-media-btn {
+  padding: 9px;
+}
+
+.mac-cc-cards .mac-cc-media-btn StIcon {
+  icon-size: 20px;
+}
+
+.mac-cc-cards .mac-cc-media-btn.mac-cc-media-seek StIcon {
+  icon-size: 18px;
+}
+
+.mac-cc-cards .mac-cc-media-btn.mac-cc-media-play-big StIcon {
+  icon-size: 28px;
+}
+
+/* Light appearance: dark glyphs and text, same shapes */
+.mac-cc-panel.mac-cc-light .mac-cc-media-title,
+.mac-cc-panel.mac-cc-light .mac-cc-media-btn,
+.mac-cc-cards.mac-cc-light .mac-cc-media-btn,
+.mac-cc-cards.mac-cc-light .mac-cc-media-card-title {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-artist,
+.mac-cc-panel.mac-cc-light .mac-cc-media-empty .mac-cc-media-title,
+.mac-cc-cards.mac-cc-light .mac-cc-media-card-artist,
+.mac-cc-cards.mac-cc-light .mac-cc-media-app,
+.mac-cc-cards.mac-cc-light .mac-cc-media-time {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-art,
+.mac-cc-cards.mac-cc-light .mac-cc-media-art-big {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-art.mac-cc-media-has-art,
+.mac-cc-cards.mac-cc-light .mac-cc-media-art-big.mac-cc-media-has-art {
+  background-color: transparent;
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-art-placeholder,
+.mac-cc-cards.mac-cc-light .mac-cc-media-art-placeholder {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-btn:hover,
+.mac-cc-cards.mac-cc-light .mac-cc-media-btn:hover,
+.mac-cc-panel.mac-cc-light .mac-cc-media-btn:focus,
+.mac-cc-cards.mac-cc-light .mac-cc-media-btn:focus {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-btn:active,
+.mac-cc-cards.mac-cc-light .mac-cc-media-btn:active {
+  background-color: rgba(0, 0, 0, 0.13);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-media-btn:insensitive,
+.mac-cc-cards.mac-cc-light .mac-cc-media-btn:insensitive {
+  color: rgba(0, 0, 0, 0.25);
+  background-color: transparent;
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-scrubber {
+  -barlevel-background-color: rgba(0, 0, 0, 0.12);
+  -barlevel-active-background-color: rgba(0, 0, 0, 0.7);
+  -slider-handle-border-width: 1px;
+  -slider-handle-border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* The generic light-card rule above forces every label/icon to 0.85 black
+   with !important; keep the secondary hierarchy inside the media card */
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .mac-cc-media-card .mac-cc-media-card-artist,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .mac-cc-media-card .mac-cc-media-app,
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .mac-cc-media-card .mac-cc-media-time {
+  color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .mac-cc-media-card .mac-cc-media-btn:insensitive StIcon {
+  color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Headset card: compact rows, so it fits under the tile */
+.mac-cc-headset-card {
+    spacing: 8px;
+    padding: 6px 12px 10px 12px;
+}
+
+.mac-cc-headset-sidetone {
+    spacing: 12px;
+}
+
+.mac-cc-headset-label {
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.mac-cc-headset-choices {
+    spacing: 6px;
+}
+
+.mac-cc-headset-choice {
+    padding: 6px 0;
+    border-radius: 10px;
+    font-size: 0.9em;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mac-cc-headset-choice:hover,
+.mac-cc-headset-choice:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.mac-cc-headset-choice:checked {
+    background-color: #007aff;
+}
+
+.mac-cc-headset-choice:insensitive {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-headset-choice {
+    color: rgba(0, 0, 0, 0.85) !important;
+    background-color: rgba(0, 0, 0, 0.07);
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-headset-choice:insensitive {
+    color: rgba(0, 0, 0, 0.35) !important;
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-headset-sidetone .slider {
+    -barlevel-background-color: rgba(0, 0, 0, 0.14);
+    -barlevel-active-background-color: #007aff;
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-headset-choice:hover,
+.mac-cc-cards.mac-cc-light .mac-cc-headset-choice:focus {
+    background-color: rgba(0, 0, 0, 0.13);
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-headset-choice:checked {
+    color: #ffffff !important;
+    background-color: #007aff;
+}
+
+.mac-cc-cards.mac-cc-light .quick-toggle-menu .mac-cc-headset-choice:checked StLabel {
+    color: #ffffff !important;
+}
+
+/* ---------- Equalizer (in the Sound slider's card) ---------- */
+.mac-cc-eq-card {
+    spacing: 8px;
+    padding: 2px 12px 6px 12px;
+}
+
+.mac-cc-eq-preset {
+    font-size: 0.8em;
+}
+
+.mac-cc-eq-band {
+    height: 92px;
+    color: #ffffff;
+    -knob-radius: 7px;
+    -track-color: rgba(255, 255, 255, 0.2);
+    -fill-color: #007aff;
+}
+
+.mac-cc-eq-freq {
+    font-size: 0.72em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* switched off: the bands stay visible, without colour */
+.mac-cc-eq-off .mac-cc-eq-band {
+    color: rgba(255, 255, 255, 0.55);
+    -track-color: rgba(255, 255, 255, 0.14);
+    -fill-color: rgba(255, 255, 255, 0.35);
+}
+
+.mac-cc-cards.mac-cc-light .mac-cc-eq-band {
+    -track-color: rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Labelled sliders: "Display", "Sound", "Microphone" ----------
+   A rounded rectangle (24px, TILE_RADIUS in extension.js) with the name
+   above the slider row, as in macOS. */
+.mac-cc-panel .quick-settings-grid .quick-slider.mac-cc-labelled {
+  border-radius: 24px;
+  padding: 10px 12px 6px 12px !important;
+}
+
+.mac-cc-panel .mac-cc-slider-label {
+  font-weight: 700;
+  font-size: 0.909em;
+  padding: 0 0 0 6px;
+  color: white;
+}
+
+.mac-cc-panel .mac-cc-labelled .icon-button {
+  margin: 2px 0;
+}
+
+.mac-cc-panel .mac-cc-slider-end {
+  icon-size: 18px;
+  padding: 0 6px;
+  color: white;
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-slider-label,
+.mac-cc-panel.mac-cc-light .mac-cc-slider-end {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- "Edit Controls" pill ---------- */
+.mac-cc-panel .mac-cc-edit {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.909em;
+  font-weight: 600;
+  color: white;
+  background-color: rgba(255, 255, 255, 0.01);
+  transition-duration: 140ms;
+}
+
+.mac-cc-panel .mac-cc-edit:hover,
+.mac-cc-panel .mac-cc-edit:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mac-cc-panel .mac-cc-edit:active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.mac-cc-panel.mac-cc-light .mac-cc-edit {
+  color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.mac-cc-panel.mac-cc-noglass .mac-cc-edit {
+  background-color: rgba(34, 34, 34, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* =====================================================================
+   macOS shapes (layout.js: UNIT 72, GAP 12, four units wide)
+   round 1x1, capsule 2x1, Now Playing 2x2, sliders 4 wide.
+   Same in light and dark mode: white labels on frosted glass.
+   ===================================================================== */
+.mac-cc-panel .quick-settings-grid .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle {
+  min-width: 0;
+  max-width: 9999px;
+  min-height: 0;
+}
+
+/* The tint under every module is part of the glass (style 1, golden-gate
+   frost.js: it follows the frost slider), so the modules themselves have no
+   fill. Without Blur my Shell the .mac-cc-noglass rules above fill them. */
+.mac-cc-panel .quick-settings-grid .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle:checked,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu:checked,
+.mac-cc-panel .quick-settings-grid .quick-slider,
+.mac-cc-panel .quick-settings-grid .mac-cc-media,
+.mac-cc-panel .quick-settings-system-item .icon-button,
+.mac-cc-panel .mac-cc-edit {
+  background-color: transparent !important;
+}
+
+/* ---- capsule: 40px icon disc, name, status ---- */
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:hover,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:active,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle:checked:hover {
+  padding: 16px 0 16px 12px !important;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-capsule {
+  padding: 16px 10px 16px 14px !important;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-capsule > StBoxLayout {
+  spacing: 8px;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle .quick-toggle-icon,
+.mac-cc-panel .quick-settings-grid .quick-toggle-has-menu .quick-toggle .quick-toggle-icon {
+  icon-size: 18px;
+  padding: 11px;
+}
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener {
+  padding: 0 6px 0 8px;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle-title,
+.mac-cc-panel .quick-toggle-has-menu .mac-cc-opener .quick-toggle-title {
+  font-weight: 600;
+  font-size: 1em;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle-subtitle {
+  font-weight: 400;
+  font-size: 0.846em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---- round button: the whole tile is the control; on = solid white ---- */
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-round {
+  padding: 0 !important;
+  border-radius: 9999px;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-round .quick-toggle-icon {
+  icon-size: 24px;
+  padding: 0;
+  color: white !important;
+  background-color: transparent !important;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-round:checked,
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-round:checked:hover {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+.mac-cc-panel .quick-settings-grid .quick-toggle.mac-cc-round:checked .quick-toggle-icon {
+  color: #1c1c1e !important;
+  background-color: transparent !important;
+}
+
+/* ---- Now Playing: square, artwork top left, transport along the bottom ---- */
+.mac-cc-panel .quick-settings-grid .mac-cc-media {
+  border-radius: 24px;
+  padding: 14px 14px 10px 14px !important;
+}
+.mac-cc-panel .mac-cc-media-box {
+  spacing: 6px;
+}
+.mac-cc-panel .mac-cc-media-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.mac-cc-panel .mac-cc-media-controls {
+  spacing: 8px;
+}
+
+/* ---- sliders: name above a thin slider ---- */
+.mac-cc-panel .quick-settings-grid .quick-slider.mac-cc-labelled {
+  padding: 10px 12px 6px 12px !important;
+}
+.mac-cc-panel .quick-slider .slider {
+  -barlevel-height: 5px;
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Orchard contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<!-- Apps glyph: a letter A made of three strokes. One stroke runs from the
+     top-right tip down to the bar and continues as a detached foot. The other
+     shows as a short tip at the top left, then resumes below a gap and runs to
+     the bottom right. The bar is cut where that stroke passes, leaving a short
+     piece on the right. Filled shapes only (recolourable symbolic icon). -->
+  <rect x="2.89" y="8.15" width="14.97" height="2.5" rx="1.25" fill="#000" transform="rotate(120.02 10.38 9.40)"/>
+  <rect x="2.97" y="17.50" width="4.00" height="2.5" rx="1.25" fill="#000" transform="rotate(120.02 4.98 18.75)"/>
+  <rect x="8.41" y="4.20" width="5.85" height="2.5" rx="1.25" fill="#000" transform="rotate(59.98 11.34 5.45)"/>
+  <rect x="10.35" y="13.65" width="12.89" height="2.5" rx="1.25" fill="#000" transform="rotate(59.98 16.80 14.90)"/>
+  <rect x="2.15" y="13.95" width="13.17" height="2.5" rx="1.25" fill="#000" transform="rotate(0.00 8.74 15.20)"/>
+  <rect x="18.32" y="13.95" width="3.83" height="2.5" rx="1.25" fill="#000" transform="rotate(0.00 20.24 15.20)"/>
+</svg>

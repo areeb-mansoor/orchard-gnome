@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf install -y --setopt=install_weak_deps=False \
+    gnome-shell dbus-daemon mesa-dri-drivers mesa-libEGL glib2 dconf \
+    adwaita-icon-theme rsms-inter-fonts gsettings-desktop-schemas \
+    && dnf clean all
+# stand-in for the login service (logind), which GNOME Shell needs to start
+RUN dnf install -y --setopt=install_weak_deps=False python3-dbusmock nautilus diffutils && dnf clean all
+RUN useradd -m -d /srv/tester tester
+RUN dnf install -y --setopt=install_weak_deps=False ptyxis git && dnf clean all

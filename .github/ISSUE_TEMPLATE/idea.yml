@@ -1,0 +1,9 @@
+name: An idea
+description: Something Orchard could do or show better
+body:
+  - type: textarea
+    attributes:
+      label: What would you like, and why?
+      description: If it is about how something looks on a Mac, please describe it in words. We can't use screenshots of a Mac.
+    validations:
+      required: true

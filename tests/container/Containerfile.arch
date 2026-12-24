@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+FROM docker.io/library/archlinux:latest
+RUN pacman -Syu --noconfirm --needed gnome-shell dbus mesa glib2 dconf \
+    adwaita-icon-theme inter-font gsettings-desktop-schemas \
+    && pacman -Scc --noconfirm
+# stand-in for the login service (logind), which GNOME Shell needs to start
+RUN pacman -Syu --noconfirm --needed python-dbusmock diffutils && pacman -Scc --noconfirm
+RUN useradd -m -d /srv/tester tester
+RUN pacman -Syu --noconfirm --needed ptyxis git && pacman -Scc --noconfirm

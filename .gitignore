@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+*.pyc
+gschemas.compiled
+dist-tests/
+dist-package/
+.cache/

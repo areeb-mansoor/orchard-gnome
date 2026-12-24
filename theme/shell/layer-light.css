@@ -1,0 +1,57 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Light appearance only (appended after golden-gate.css in the light build).
+   Golden Gate light surfaces are 60% white with dark text. */
+
+/* Apps launcher: milky panel, dark text, white tabs */
+.mgl-panel { background-color: rgba(255, 255, 255, 0.52); color: rgba(0, 0, 0, 0.82); }
+.mgl-search-entry, .mgl-search-entry:focus, .mgl-search-entry:hover { color: rgba(0, 0, 0, 0.78); caret-color: rgba(0, 0, 0, 0.8); }
+.mgl-search-entry StLabel.hint-text { color: rgba(0, 0, 0, 0.62); }
+.mgl-more { color: rgba(0, 0, 0, 0.6); }
+.mgl-search-glyph { color: rgba(0, 0, 0, 0.72); }
+.mgl-more:hover, .mgl-more:focus { background-color: rgba(0, 0, 0, 0.07); }
+.mgl-hairline { background-color: rgba(0, 0, 0, 0.10); }
+.mgl-pill { color: rgba(0, 0, 0, 0.58); background-color: rgba(255, 255, 255, 0.50); }
+.mgl-pill:hover { background-color: rgba(255, 255, 255, 0.62); }
+.mgl-pill:checked { color: rgba(0, 0, 0, 0.85); background-color: rgba(255, 255, 255, 0.85); }
+.mgl-cell:hover, .mgl-cell:selected { background-color: rgba(0, 0, 0, 0.06); }
+.mgl-cell:active { background-color: rgba(0, 0, 0, 0.11); }
+.mgl-cell-label { color: rgba(0, 0, 0, 0.85); }
+.mgl-empty { color: rgba(0, 0, 0, 0.5); }
+
+/* Calendar cards */
+.world-clocks-button, .weather-button, .events-button {
+  color: rgba(0, 0, 0, 0.70);
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.world-clocks-button:hover, .weather-button:hover, .events-button:hover,
+.world-clocks-button:focus, .weather-button:focus, .events-button:focus {
+  color: black;
+  background-color: rgba(0, 0, 0, 0.09);
+}
+.world-clocks-button:active, .weather-button:active, .events-button:active {
+  background-color: rgba(0, 0, 0, 0.13);
+}
+
+/* App switcher */
+.switcher-list .item-box { color: rgba(0, 0, 0, 0.85); }
+.switcher-list .item-box:selected { background-color: rgba(0, 0, 0, 0.10); color: black; }
+
+/* Volume / brightness pill */
+.osd-window.mac-hud StIcon { color: rgba(0, 0, 0, 0.85); }
+.osd-window.mac-hud .level {
+  -barlevel-background-color: rgba(0, 0, 0, 0.14);
+  -barlevel-active-background-color: rgba(0, 0, 0, 0.80);
+}
+
+/* Log Out / Restart / Shut Down */
+.modal-dialog { color: rgba(0, 0, 0, 0.85); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button,
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+  color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(0, 0, 0, 0.09);
+}
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: rgba(0, 0, 0, 0.13); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:active { background-color: rgba(0, 0, 0, 0.18); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary,
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary:focus { color: white; background-color: @accent; }

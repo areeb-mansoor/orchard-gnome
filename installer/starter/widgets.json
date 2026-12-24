@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "widgets": [
+    {"id": "clock", "kind": "clock", "size": "small", "col": 0, "row": 0, "options": {}},
+    {"id": "calendar", "kind": "calendar", "size": "small", "col": 1, "row": 0, "options": {}},
+    {"id": "weather", "kind": "weather", "size": "medium", "col": 0, "row": 1, "options": {}},
+    {"id": "system", "kind": "system", "size": "medium", "col": 0, "row": 2, "options": {}}
+  ]
+}

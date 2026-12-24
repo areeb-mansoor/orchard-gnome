@@ -1,0 +1,70 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Golden Gate on GNOME (imported after the theme by ~/.config/gtk-4.0/gtk.css).
+
+ * 1. mutter has no blur behind app windows, so the 55%-alpha chrome the KDE
+ *    theme relies on would show the desktop through: window surfaces opaque.
+ * 2. Sidebars run edge to edge, as on a Mac (Finder, System Settings): no
+ *    floating rounded card inside the window, a flat sidebar colour and a
+ *    hairline towards the content. */
+.background, .background.view, window.csd.background { background-color: @window_bg_color; }
+
+.sidebar-pane,
+.sidebar-pane:backdrop,
+.content-pane .sidebar-pane,
+.content-pane .sidebar-pane:backdrop {
+  background-image: none;
+  background-color: @sidebar_bg_color;
+  border-radius: 0;
+  border: none;
+}
+.sidebar-pane:dir(ltr),
+.content-pane .sidebar-pane:dir(ltr) {
+  margin: 0;
+  box-shadow: inset -1px 0 alpha(currentColor, 0.10);
+}
+.sidebar-pane:dir(rtl),
+.content-pane .sidebar-pane:dir(rtl) {
+  margin: 0;
+  box-shadow: inset 1px 0 alpha(currentColor, 0.10);
+}
+/* a pane nested inside the sidebar stays part of it */
+.sidebar-pane .sidebar-pane,
+.sidebar-pane .content-pane {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+}
+
+/* Switches: no bounce after switching, and a smooth press.
+ *
+ * GTK gives the knob one HALF of the switch and moves that half across; the
+ * theme's knob (25px) is wider than half of its 42px switch (21px), so it
+ * hangs the knob out of its half with lopsided margins that swap when the
+ * switch becomes :checked. GTK only sets :checked when the slide has
+ * finished, so during the slide the knob still had the old margins: it ran
+ * 8px past the end of the track and then snapped back 8px. That snap was the
+ * "bounce" (measured frame by frame).
+ *
+ * Here the switch keeps its 42px width but 8px of it on each side is padding,
+ * so the half GTK moves is 13px and travels exactly the 13px the knob should
+ * travel. The knob hangs out of that half by the SAME 6px on both sides in
+ * every state, so nothing changes when :checked arrives: it slides to its
+ * place and stops there.
+ *
+ * Held down, the knob grows into the theme's glass capsule (full height, 2px
+ * wider each side) and shrinks back as it slides; margins now animate instead
+ * of jumping. The glass look itself (fill, inner edges) is the theme's. */
+switch { min-width: 26px; padding: 0 8px; }
+/* GTK's (normally invisible) on / off symbols are 16px wide and would force
+ * each half to 16px, making the switch 6px wider: let them overlap 2px a side. */
+switch > image { margin: 0 -2px; }
+switch > slider,
+switch:checked > slider {
+  margin: 2px -6px;
+  transition: all 150ms cubic-bezier(0, 0, 0.2, 1), margin 160ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+switch:active > slider,
+switch:checked:active > slider { margin: 0 -8px; }

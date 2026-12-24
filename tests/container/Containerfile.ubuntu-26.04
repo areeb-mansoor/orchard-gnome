@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Orchard contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+FROM docker.io/library/ubuntu:26.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    gnome-shell dbus dbus-daemon dbus-user-session libgl1-mesa-dri libegl-mesa0 libglib2.0-bin \
+    dconf-gsettings-backend adwaita-icon-theme fonts-inter gsettings-desktop-schemas \
+    && rm -rf /var/lib/apt/lists/*
+# stand-in for the login service (logind), which GNOME Shell needs to start
+RUN apt-get update && apt-get install -y --no-install-recommends python3-dbusmock dconf-cli gvfs nautilus && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -d /srv/tester tester
+RUN apt-get update && apt-get install -y --no-install-recommends ptyxis git xdg-desktop-portal-gnome && rm -rf /var/lib/apt/lists/*

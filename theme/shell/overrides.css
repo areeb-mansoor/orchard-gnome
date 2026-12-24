@@ -1,0 +1,112 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* orchard-desktop@orchard-gnome/stylesheet.css (copied by theme/shell/build.py).
+   Rules that must outrank another extension's own stylesheet live here: an
+   extension stylesheet beats the shell theme, whatever the selector.
+
+   ---------- Spotlight (Search Light, Super+Space) ----------
+   As on a Mac: one frosted panel (glass: pipeline_gg_menu; tint and corner
+   radius are Search Light's own settings, set per appearance by
+   extension.js), a large thin search field with a magnifier, a hairline,
+   then rows with a soft rounded highlight on the selected one.
+   Search Light adds .light to #searchLightBox when its tint is light. */
+#searchLightBox {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+#searchLightBox > StEntry,
+#searchLightBox > StEntry:focus,
+#searchLightBox > StEntry:hover {
+  min-height: 56px;
+  padding: 0 22px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  font-weight: 300;
+  color: white;
+  caret-color: white;
+}
+#searchLightBox > StEntry StIcon,
+#searchLightBox > StEntry .search-entry-icon { icon-size: 22px; padding-right: 8px; }
+#searchLightBox > StEntry StLabel.hint-text { color: rgba(255, 255, 255, 0.55); }
+
+/* hairline between the field and the results */
+#searchLight .search-display,
+#searchLightBox .search-display {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin: 0 16px;
+  padding: 8px 0 10px 0;
+}
+#searchLight #searchResultsContent { padding: 0; }
+
+/* no grey boxes around result groups */
+#searchLight .search-section,
+#searchLightBox .search-section { spacing: 0; padding: 0; margin: 0; }
+#searchLight .search-section-content,
+#searchLightBox StBoxLayout.search-section-content,
+#searchLightBox StBoxLayout.search-section-content *:focus,
+#searchLightBox.light StBoxLayout.search-section-content,
+#searchLightBox.light StBoxLayout.search-section-content *:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin: 0;
+}
+#searchLight .search-section-separator { height: 0; background-color: transparent; margin: 2px 0; }
+#searchLight .search-provider-icon,
+#searchLight .list-search-provider-content { background-color: transparent; padding: 4px 8px; }
+#searchLight .search-provider-icon .list-search-provider-details { font-size: 12px; }
+
+/* rows: 28px icon, name, soft rounded highlight */
+#searchLight .list-search-result,
+#searchLight .overview-tile {
+  border-radius: 10px;
+  padding: 6px 10px;
+  background-color: transparent;
+  color: white;
+}
+#searchLight .list-search-result .list-search-result-content { spacing: 12px; padding: 0; }
+#searchLight .list-search-result .list-search-result-title { font-size: 15px; font-weight: 500; spacing: 12px; }
+#searchLight .list-search-result .list-search-result-description { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+#searchLight .overview-tile .overview-icon { font-size: 12px; }
+#searchLight .list-search-result:hover,
+#searchLight .overview-tile:hover,
+#searchLight .search-provider-icon:hover { background-color: rgba(255, 255, 255, 0.08); }
+#searchLight .list-search-result:focus,
+#searchLight .list-search-result:selected,
+#searchLight .overview-tile:focus,
+#searchLight .overview-tile:selected,
+#searchLight .search-provider-icon:focus { background-color: rgba(255, 255, 255, 0.18); }
+
+/* light appearance */
+#searchLightBox.light > StEntry,
+#searchLightBox.light > StEntry:focus,
+#searchLightBox.light > StEntry:hover { color: rgba(0, 0, 0, 0.85); caret-color: rgba(0, 0, 0, 0.85); }
+#searchLightBox.light > StEntry StLabel.hint-text { color: rgba(0, 0, 0, 0.45); }
+#searchLightBox.light .search-display { border-top-color: rgba(0, 0, 0, 0.12); }
+#searchLightBox.light .list-search-result,
+#searchLightBox.light .overview-tile { color: rgba(0, 0, 0, 0.85); }
+#searchLightBox.light .list-search-result .list-search-result-description { color: rgba(0, 0, 0, 0.55); }
+#searchLightBox.light .list-search-result:hover,
+#searchLightBox.light .overview-tile:hover,
+#searchLightBox.light .search-provider-icon:hover { background-color: rgba(0, 0, 0, 0.06); }
+#searchLightBox.light .list-search-result:focus,
+#searchLightBox.light .list-search-result:selected,
+#searchLightBox.light .overview-tile:focus,
+#searchLightBox.light .overview-tile:selected,
+#searchLightBox.light .search-provider-icon:focus { background-color: rgba(0, 0, 0, 0.12); }
+
+/* the provider column (app icon + "N more") never gets a box of its own */
+#searchLightBox .search-provider-icon,
+#searchLightBox.light .search-provider-icon,
+#searchLightBox .list-search-provider-content,
+#searchLightBox.light .list-search-provider-content { background-color: transparent !important; }
+#searchLightBox .search-provider-icon:hover,
+#searchLightBox .search-provider-icon:focus { background-color: rgba(255, 255, 255, 0.12) !important; border-radius: 10px; }
+#searchLightBox.light .search-provider-icon:hover,
+#searchLightBox.light .search-provider-icon:focus { background-color: rgba(0, 0, 0, 0.08) !important; border-radius: 10px; }

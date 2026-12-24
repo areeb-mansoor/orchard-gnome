@@ -1,0 +1,281 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* macOS-style lock and login screen.
+   Sizes of the clock itself are set from JS relative to the monitor height. */
+
+/* ---------- Date + clock ---------- */
+.mac-lock-clock {
+  spacing: 0;
+}
+
+.mac-lock-clock-date {
+  font-family: SF Pro Display, SF Pro Text, Inter, sans-serif;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Rounded "glass" clock: bright but slightly see-through, soft shadow */
+.mac-lock-clock-time {
+  font-family: SF Pro Rounded, SF Pro Display, Inter, sans-serif;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Prompt (avatar, name, password) ---------- */
+#lockDialogGroup .mac-login .login-dialog-prompt-layout {
+  padding-top: 0;
+  padding-bottom: 0;
+  spacing: 10px;
+  width: 320px;
+  min-width: 0;
+}
+
+#lockDialogGroup .mac-login .user-widget.vertical {
+  spacing: 0;
+}
+
+#lockDialogGroup .mac-login .user-widget.vertical .user-icon {
+  icon-size: 60px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Generic person glyph when no photo is set */
+#lockDialogGroup .mac-login .user-widget.vertical .user-icon StIcon {
+  width: auto;
+  height: auto;
+  padding: 14px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#lockDialogGroup .mac-login .user-widget.vertical .user-widget-label,
+#lockDialogGroup .mac-login .user-widget-label {
+  font-family: SF Pro Text, Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  /* Yaru adds margin-bottom .75em and MacTahoe's GDM theme padding-bottom 14px
+     under the name, which pushed it off-centre between avatar and field */
+  padding-top: 8px;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* The "Enter Password" pill */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry {
+  font-family: SF Pro Text, Inter, sans-serif;
+  font-size: 13px;
+  min-height: 0;
+  height: 28px;
+  width: 200px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  caret-color: white;
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus {
+  background-color: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry StLabel.hint-text {
+  margin-left: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry StIcon.peek-password {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error / info text under the field */
+#lockDialogGroup .mac-login .login-dialog-message {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Login screen user list: avatar + name rows, like the macOS login window */
+#lockDialogGroup .mac-login .login-dialog-user-list {
+  width: 220px;
+  spacing: 6px;
+}
+
+#lockDialogGroup .mac-login .login-dialog-user-list-item {
+  border-radius: 9999px;
+  padding: 6px 16px 6px 6px;
+  background-color: transparent;
+}
+
+#lockDialogGroup .mac-login .login-dialog-user-list-item:focus {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+#lockDialogGroup .mac-login .login-dialog-user-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#lockDialogGroup .mac-login .login-dialog-user-list-item .user-icon {
+  icon-size: 44px;
+}
+
+#lockDialogGroup .mac-login .login-dialog-not-listed-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- As on a Mac's lock screen ----------
+   A taller capsule field and a round "?" beside it. The name shows under the
+   avatar on the lock screen and the login screen alike. */
+
+#lockDialogGroup .mac-login .user-widget.vertical .user-icon {
+  icon-size: 64px;
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-layout {
+  spacing: 14px;
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry {
+  height: 32px;
+  padding: 0 14px;
+  /* plain frosted capsule, no outline (as on a Mac) */
+  border: none;
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus {
+  border: none;
+  background-color: rgba(255, 255, 255, 0.30);
+}
+
+#lockDialogGroup .mac-login .mac-lock-help {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+#lockDialogGroup .mac-login .mac-lock-help:hover,
+#lockDialogGroup .mac-login .mac-lock-help:focus {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* The field is a plain frosted capsule in every state. The shell theme draws
+   an accent ring on a focused entry (the "thick border"); none here. */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:hover,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:insensitive {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* ---------- Centring ---------- */
+/* typed text sits optically centred in the capsule (the font's line box put it 1px high) */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:hover {
+  height: 30px;            /* + 2px top padding = the same 32px capsule */
+  padding: 2px 14px 0 14px;
+}
+
+/* "?" centred in its circle */
+#lockDialogGroup .mac-login .mac-lock-help { padding: 0; }
+#lockDialogGroup .mac-login .mac-lock-help-label {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  /* the glyph sits 1px left and 1px high of its own box */
+  margin: 1px 0 0 2px;
+}
+
+
+/* ---------- Frosted glass ----------
+   The pill and the avatar circle sit on real frosted glass (Blur my Shell,
+   pipeline_gg_frost, see frostPrompt in extension.js); this is the milky
+   white wash on top of it, as on a Mac. */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:hover,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:insensitive {
+  background-color: rgba(255, 255, 255, 0.30) !important;
+}
+
+#lockDialogGroup .mac-login .login-dialog-prompt-entry StLabel.hint-text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- "Enter Password" centred ----------
+   The 2px top padding pushed the text 1.5px below the middle of the
+   capsule (13px above the capitals, 10px below). The padding now sits at the
+   bottom: the capitals land in the middle, a hair high as on a Mac. */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:focus,
+#lockDialogGroup .mac-login .login-dialog-prompt-entry:hover {
+  height: 30px;            /* + 2px bottom padding = the same 32px capsule */
+  padding: 0 14px 2px 14px;
+}
+
+#lockDialogGroup .mac-login .user-widget.vertical .user-icon {
+  background-color: rgba(255, 255, 255, 0.30);
+}
+
+/* ---------- Eye and "?" centred ----------
+   The eye glyph sat 1px above the middle of the capsule. The "?" (an odd
+   number of pixels wide and tall) could only get within half a pixel of the
+   middle of an even 28px ring; a 27px ring puts it dead centre. */
+#lockDialogGroup .mac-login .login-dialog-prompt-entry StIcon.peek-password {
+  margin-top: 2px;
+}
+
+#lockDialogGroup .mac-login .mac-lock-help {
+  width: 25px;
+  height: 25px;
+}
+
+#lockDialogGroup .mac-login .mac-lock-help-label {
+  margin: 1px 0 0 1px;
+}
+
+/* ---------- Music and notifications under the clock ----------
+   The theme gives these a dark plate with white letters, but under the name they had before
+   GNOME 48. Without it they are dark letters straight on the wallpaper, which can't be read. */
+#lockDialogGroup .unlock-dialog-notifications-container .message {
+  color: #ffffff;
+  background-color: rgba(28, 28, 32, 0.55);
+  border-radius: 18px;
+}
+
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-header,
+#lockDialogGroup .unlock-dialog-notifications-container .message .event-time {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-expand-button,
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-close-button,
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-media-control {
+  color: #ffffff;
+}
+
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-expand-button,
+#lockDialogGroup .unlock-dialog-notifications-container .message .message-close-button {
+  background-color: rgba(255, 255, 255, 0.15);
+}

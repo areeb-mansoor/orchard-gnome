@@ -1,0 +1,1 @@
+{"uuid": "stage@orchard", "name": "Orchard's stage hand (test computers only)", "description": "Lets the picture scripts open menus and move the pointer.", "shell-version": ["50", "51"]}

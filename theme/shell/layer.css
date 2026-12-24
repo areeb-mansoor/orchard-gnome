@@ -1,0 +1,373 @@
+/* SPDX-FileCopyrightText: 2026 Orchard contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Our own classes only. MacTahoe's rules are rewritten by build-css.py, not overridden here. */
+
+/* Tray icons: Ubuntu's appindicator class names differ from the ones MacTahoe targets */
+#panel .panel-button .appindicator-box { margin-left: 0; margin-right: 0; }
+#panel .panel-button .appindicator-trayicons-box { margin: 0; }
+
+/* ---------- Apple menu + app menus (menubar.js, appmenu.js) ---------- */
+.mac-gg-menu { min-width: 220px; margin-left: 0 !important; }
+.mac-gg-boxpointer { -arrow-base: 0; -arrow-border-radius: 0; }
+.mac-gg-menu .popup-menu-ornament { width: 0 !important; }
+.mac-gg-menu .popup-menu-icon { icon-size: 16px; }
+.mac-gg-menu .popup-separator-menu-item { min-height: 11px; padding: 0 10px !important; margin: 0 !important; }
+/* app name bold, the rest medium, as in the repo's global menu */
+/* spacing measured from Apple's 24pt bar: logo centre 25, app name at 53, words 21 apart */
+/* From a macOS 26 screenshot (30pt bar): logo at x 21-33, app name starts at 54.5 */
+#panel .panel-button.mac-gg-logo { margin-left: 10px; -natural-hpadding: 6px; -minimum-hpadding: 6px; }
+/* tray: icons 35px apart like the Mac's, clock 16px from the screen edge */
+#panel Gjs_ui_panel_QuickSettings.panel-button .system-status-icon, #panel .panel-button .system-status-icon { margin: 2px 4px 0 4px !important; }
+#panel .panel-button.clock-display .clock { padding: 0 9px 0 9px !important; }   /* 30px bar: baseline at 19px, clock ends 21px from the edge, as on the Mac */
+#panel .panel-button.mac-gg-title-button { -natural-hpadding: 9px; -minimum-hpadding: 6px; }
+/* The bar's text and logo are nudged down in menubar.js / appmenu.js
+   (translation), the clock and tray here: St centres the line box, which
+   left the capitals 6-15px from the top of the 24px bar instead of centred. */
+.mac-gg-apptitle { font-weight: 500; }
+.mac-gg-appname { font-weight: bold; }
+
+/* ---------- Ubuntu's stock theme (Yaru) sits underneath and forces a few
+   things with !important; undo them so the look does not depend on which
+   system theme file is installed ---------- */
+#panel:overview { background-color: transparent !important; }
+#panel .panel-button { font-weight: 500 !important; }
+#panel .system-status-icon { color: white !important; }
+#panel .privacy-indicator .system-status-icon,
+#panel .system-status-icon.privacy-indicator { color: #ff9f0a !important; }
+
+/* ---------- bar states and the volume / brightness pill ---------- */
+/* Volume/brightness HUD: a small glass capsule just under the
+   Control Center icon (Blur my Shell supplies the glass, radius from its
+   osd-window-corner-radius setting). */
+.osd-window.mac-hud {
+  margin: @hud_top 8px 0 0 !important;
+  padding: 9px 16px !important;
+  spacing: 10px !important;
+  min-width: 0;
+  font-weight: normal;
+  background-color: @fill !important;
+  border: none !important;       /* outline = glass shader */
+  box-shadow: none !important;
+}
+
+.osd-window.mac-hud StIcon {
+  icon-size: 16px !important;
+  color: white;
+}
+
+.osd-window.mac-hud .level {
+  min-width: 170px;
+  height: 6px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.18);
+  -barlevel-active-background-color: white;
+}
+
+.osd-window.mac-hud > * {
+  spacing: 4px;
+}
+
+/* ---------- Menu bar states ----------
+   White glyphs in light and dark mode alike: Tahoe picks the bar's text
+   colour from the wallpaper under it, not from Dark Style, and this
+   wallpaper's top strip is dark enough for white. When an app fills the
+   screen (maximized, tiled or dragged to the top, or full screen with the bar
+   revealed) the bar is solid black, as on a MacBook with a notch. The theme's
+   250ms transition on #panel fades it in and out. */
+#panel.mac-panel-solid,
+#panel.mac-panel-revealed {
+  background-color: black !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Dock ----------
+   Blur, lens and the edge line are pipeline_gg_dock. The tint over the glass
+   is the Dock's own "background-color" setting (extension.js sets it per
+   appearance); here we only make sure nothing else is drawn. */
+#d2daBackground.mac-dock-glass {
+  background-gradient-direction: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Apps launcher (launcher.js) ----------
+   One frosted panel as on macOS 27 (sizes from Apple's screenshot, 1pt = 1px).
+   Blur and outline are pipeline_gg_frost; CSS adds the tint. */
+.mgl-root { background-color: transparent; }
+
+.mgl-panel {
+  background-color: rgba(72, 72, 78, 0.44);
+  border-radius: 26px;
+  padding: 0 19px;
+  color: white;
+}
+
+.mgl-search {
+  height: 56px;
+  spacing: 4px;
+  padding: 0;
+}
+.mgl-search-glyph { icon-size: 32px; color: white; }
+.mgl-search-entry,
+.mgl-search-entry:focus,
+.mgl-search-entry:hover {
+  font-size: 26px;
+  font-weight: 300;
+  color: white;
+  /* the theme's entry draws a filled field with an accent focus ring */
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  caret-color: white;
+  selection-background-color: @accent;
+}
+.mgl-search-entry StLabel.hint-text { color: rgba(255, 255, 255, 0.92); }
+
+.mgl-more {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 6px;
+  border-radius: 8px;
+  background-color: transparent;
+}
+.mgl-more:hover, .mgl-more:focus { background-color: rgba(255, 255, 255, 0.12); }
+
+.mgl-hairline {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.mgl-hairline-grid { margin-top: 6px; }
+
+/* ---- category tabs ---- */
+.mgl-pill-scroll { height: 48px; }
+.mgl-pills {
+  spacing: 9px;
+  padding: 11px 0;
+}
+.mgl-pill {
+  height: 26px;
+  font-size: 14px;
+  font-weight: normal;
+  padding: 0 14px;
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.82);
+  background-color: rgba(255, 255, 255, 0.13);
+}
+.mgl-pill:hover { background-color: rgba(255, 255, 255, 0.19); }
+.mgl-pill:checked { color: white; background-color: rgba(255, 255, 255, 0.30); }
+
+/* ---- grid ---- */
+.mgl-grid { padding: 5px 0 8px 0; }
+.mgl-section {
+  font-size: 13px;
+  font-weight: bold;
+  padding: 12px 0 4px 0;
+}
+.mgl-cell {
+  border-radius: 12px;
+  padding: 0;
+}
+.mgl-cell:hover,
+.mgl-cell:selected { background-color: rgba(255, 255, 255, 0.10); }
+.mgl-cell:active { background-color: rgba(255, 255, 255, 0.17); }
+.mgl-cell-label {
+  font-size: 13px;
+  color: white;
+  margin-top: 5px;
+  max-width: 111px;
+}
+.mgl-empty {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 140px;
+}
+
+/* ---------- Calendar popover: cards are a light wash on the glass ---------- */
+.world-clocks-button, .weather-button, .events-button {
+  color: rgba(255, 255, 255, 0.72);
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow: none !important;
+}
+.world-clocks-button:hover, .weather-button:hover, .events-button:hover,
+.world-clocks-button:focus, .weather-button:focus, .events-button:focus {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none !important;
+}
+.world-clocks-button:active, .weather-button:active, .events-button:active {
+  background-color: rgba(255, 255, 255, 0.17);
+}
+
+/* ---------- App switcher (Alt-Tab): a glass row, soft selection ---------- */
+.switcher-list {
+  background-color: @fill;
+  border: none;
+  box-shadow: none;
+  padding: 12px;
+}
+.switcher-list .item-box { border-radius: 14px; }
+.switcher-list .item-box:selected {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: white;
+}
+
+/* ---------- Log Out / Restart / Shut Down (dialogs.js) ----------
+   A small frosted card as on a Mac: round icon top left, bold question,
+   small explanation, then Cancel and the action as two equal capsules.
+   Glass is the frosted menu material (radius: tokens dialog_radius). */
+.modal-dialog {
+  background-color: @fill;
+  border-radius: 26px;
+  border: none;
+  box-shadow: none;
+}
+.end-session-dialog {
+  width: 260px;
+  padding: 20px 18px 18px 18px;
+}
+.end-session-dialog .modal-dialog-content-box {
+  padding: 0 2px;
+  spacing: 8px;
+  max-width: 260px;
+}
+.end-session-dialog .message-dialog-content { spacing: 6px; }
+.mac-gg-dialog-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  margin-bottom: 8px;
+  background-color: rgba(142, 142, 147, 0.55);
+}
+.mac-gg-dialog-icon StIcon { icon-size: 34px; color: white; }
+.end-session-dialog .message-dialog-content .message-dialog-title {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: left;
+}
+.end-session-dialog .message-dialog-content .message-dialog-description {
+  font-size: 11px;
+  font-weight: normal;
+  text-align: left;
+}
+.end-session-dialog .modal-dialog-button-box {
+  padding: 14px 0 0 0;
+  spacing: 10px;
+}
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button,
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+  min-height: 28px;
+  border-radius: 14px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: rgba(255, 255, 255, 0.20); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button:active { background-color: rgba(255, 255, 255, 0.26); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary,
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary:focus {
+  color: white;
+  background-color: @accent;
+}
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary:hover { background-color: st-lighten(@accent, 6%); }
+.end-session-dialog .modal-dialog-button-box .modal-dialog-button.mac-gg-primary:active { background-color: st-darken(@accent, 8%); }
+
+/* ---------- Screenshot toolbar: glass style 2 ----------
+   The stock rule fills it 96% grey, which hid the glass. Its glass is
+   pipeline_gg_frost_dark (motion.js): the dark tint in light mode too, since
+   its icons and labels are white. Radius = the glass radius (Blur my Shell
+   screenshot-corner-radius). */
+.screenshot-ui-panel {
+  border: none;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+/* ---------- The tint is part of the glass ----------
+   Every glass surface used to carry its tint as a CSS fill. The tint now
+   follows the frost slider, so it is drawn by the glass itself (gg_glass
+   tint_*, golden-gate/frost.js). Blur my Shell marks a surface that has glass
+   with .bms-popup-blurred: there the CSS fill is dropped. Without glass (Blur
+   my Shell missing or off) the fills above still apply, so nothing is ever
+   left without a background. Keep this block last. */
+.popup-menu-content.bms-popup-blurred,
+.notification-banner.bms-popup-blurred,
+.osd-window.bms-popup-blurred,
+.quick-toggle-menu.bms-popup-blurred,
+.modal-dialog.bms-popup-blurred,
+.switcher-list.bms-popup-blurred,
+.candidate-popup-content.bms-popup-blurred,
+.screenshot-ui-panel.bms-popup-blurred,
+.mgl-panel.bms-popup-blurred {
+  background-color: transparent !important;
+}
+
+/* ---------- Desktop widgets (extensions/desktop/widgets/) ---------- */
+.orchard-widget-remove {
+  width: 24px; height: 24px; border-radius: 12px; padding: 0;
+  color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(235, 235, 240, 0.94);
+}
+.orchard-widget-remove:hover, .orchard-widget-remove:focus { background-color: white; }
+.orchard-widget-target { background-color: rgba(255, 255, 255, 0.14); border: 2px solid rgba(255, 255, 255, 0.45); }
+.orchard-edit-dim { background-color: rgba(0, 0, 0, 0.16); }
+
+.orchard-panel, .orchard-edit-bar { color: white; font-size: 13px; }
+.orchard-light { color: rgba(0, 0, 0, 0.82); }
+.orchard-edit-bar { padding: 7px; spacing: 7px; }
+.orchard-title { font-size: 17px; font-weight: bold; }
+.orchard-dim { color: rgba(255, 255, 255, 0.72); }
+.orchard-light .orchard-dim { color: rgba(0, 0, 0, 0.6); }
+.orchard-small { font-size: 12px; }
+
+.orchard-button { height: 30px; border-radius: 15px; padding: 0 16px; font-weight: 500; background-color: rgba(255, 255, 255, 0.14); }
+.orchard-button:hover, .orchard-button:focus { background-color: rgba(255, 255, 255, 0.22); }
+.orchard-light .orchard-button { background-color: rgba(0, 0, 0, 0.07); }
+.orchard-light .orchard-button:hover, .orchard-light .orchard-button:focus { background-color: rgba(0, 0, 0, 0.12); }
+.orchard-button-main, .orchard-light .orchard-button-main { color: white; background-color: #0a84ff; }
+.orchard-button-main:hover, .orchard-button-main:focus,
+.orchard-light .orchard-button-main:hover, .orchard-light .orchard-button-main:focus { background-color: #3b9cff; }
+
+.orchard-entry, .orchard-entry:focus, .orchard-entry:hover {
+  height: 30px; padding: 0 10px; border-radius: 9px; font-size: 13px;
+  color: white; caret-color: white; selection-background-color: #0a84ff;
+  background-color: rgba(255, 255, 255, 0.13) !important; border: none !important; box-shadow: none !important;
+}
+.orchard-light .orchard-entry, .orchard-light .orchard-entry:focus, .orchard-light .orchard-entry:hover {
+  color: rgba(0, 0, 0, 0.85); caret-color: black; background-color: rgba(0, 0, 0, 0.07) !important;
+}
+.orchard-entry StLabel.hint-text { color: rgba(255, 255, 255, 0.55); }
+.orchard-light .orchard-entry StLabel.hint-text { color: rgba(0, 0, 0, 0.45); }
+.orchard-entry-long, .orchard-entry-long:focus, .orchard-entry-long:hover { height: 120px; padding: 8px 10px; }
+
+.orchard-gallery { padding: 16px; spacing: 20px; }
+.orchard-gallery-list { spacing: 10px; }
+.orchard-gallery-rows { spacing: 2px; }
+.orchard-gallery-row { height: 30px; border-radius: 8px; padding: 0 10px; }
+.orchard-gallery-kind { spacing: 9px; }
+.orchard-gallery-row:hover { background-color: rgba(255, 255, 255, 0.09); }
+.orchard-gallery-row:checked { background-color: rgba(255, 255, 255, 0.18); }
+.orchard-light .orchard-gallery-row:hover { background-color: rgba(0, 0, 0, 0.05); }
+.orchard-light .orchard-gallery-row:checked { background-color: rgba(0, 0, 0, 0.10); }
+.orchard-gallery-page { spacing: 3px; padding-top: 4px; }
+.orchard-gallery-samples { spacing: 20px; }
+.orchard-gallery-sample { spacing: 6px; }
+.orchard-gallery-widget { padding: 0; }
+.orchard-tile { background-color: rgba(28, 30, 40, 0.58); }
+.orchard-tile:hover, .orchard-tile:focus { background-color: rgba(28, 30, 40, 0.74); }
+
+.orchard-settings { padding: 14px 16px 16px 16px; spacing: 12px; }
+.orchard-setting { spacing: 5px; }
+.orchard-setting-row { min-height: 30px; }
+.orchard-setting-value { font-weight: 600; }
+.orchard-choices { spacing: 6px; }
+.orchard-choice { height: 28px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.12); }
+.orchard-choice:hover, .orchard-choice:focus { background-color: rgba(255, 255, 255, 0.2); }
+.orchard-choice:checked { background-color: rgba(255, 255, 255, 0.34); }
+.orchard-light .orchard-choice { background-color: rgba(0, 0, 0, 0.06); }
+.orchard-light .orchard-choice:checked { background-color: rgba(255, 255, 255, 0.85); }
+.orchard-icon-button { width: 24px; height: 24px; border-radius: 12px; padding: 0; background-color: rgba(255, 255, 255, 0.12); }
+.orchard-icon-button:hover, .orchard-icon-button:focus { background-color: rgba(255, 255, 255, 0.24); }
+.orchard-light .orchard-icon-button { background-color: rgba(0, 0, 0, 0.07); }

@@ -1,0 +1,15 @@
+{
+  "uuid": "orchard-lock-screen@orchard-gnome",
+  "name": "Orchard Lock Screen",
+  "description": "The lock and login screens: date and a large clock at the top, the picture and password field at the bottom.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog",
+    "gdm"
+  ],
+  "url": "https://github.com/areeb-mansoor/orchard-gnome"
+}
