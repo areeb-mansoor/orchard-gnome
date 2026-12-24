@@ -164,7 +164,7 @@ Every part, with its source, licence and our changes, is in [THIRD_PARTY_NOTICES
 None of these people made or approved Orchard; if something is broken here, please tell us and not them.
 
 Orchard was put together by [Areeb Mansoor](https://github.com/areeb-mansoor), with a lot of help from an AI
-assistant (Claude Code). Every release is installed, used and removed on real systems before it goes out.
+assistant (Claude Code). Every release is installed, used and removed on clean test computers before it goes out.
 
 Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
